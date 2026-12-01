@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-ink: #020209;
+    --color-navy: #1e293b;
+    --color-steel: #455e87;
+    --color-mist: #eaeaea;
+    --color-slate: #6d7787;
+
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-bebas), ui-sans-serif, system-ui, sans-serif;
+
+    --shadow-card:
+        0 2px 1px -1px rgb(0 0 0 / 0.2), 0 1px 1px 0 rgb(0 0 0 / 0.14),
+        0 1px 3px 0 rgb(0 0 0 / 0.12);
+
+    --animate-letter-in: letter-in 1s forwards;
+    --animate-spin-slow: spin 10s linear infinite;
+
+    @keyframes letter-in {
+        0% {
+            opacity: 0;
+            color: var(--color-ink);
+        }
+        50% {
+            opacity: 0.5;
+            color: var(--color-steel);
+        }
+        100% {
+            opacity: 1;
+            color: var(--color-mist);
+        }
+    }
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        background: var(--color-ink);
+        color: var(--color-mist);
+        overflow-x: hidden;
+    }
+
+    body {
+        @apply font-sans antialiased;
+    }
+
+    /* The custom cursor replaces the native one on fine-pointer devices only. */
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+        cursor: none;
+    }
+
+    html.has-custom-cursor :is(input, textarea, select) {
+        cursor: auto;
+    }
+
+    ::selection {
+        background: var(--color-steel);
+        color: var(--color-mist);
+    }
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
