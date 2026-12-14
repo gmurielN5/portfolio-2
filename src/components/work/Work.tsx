@@ -2,6 +2,8 @@
 
 import { useRef } from 'react';
 
+import { SectionLabel } from '@/components/SectionLabel';
+import { useReveal } from '@/hooks/useReveal';
 import { GALLERY_QUERY, gsap, useGSAP } from '@/lib/gsap';
 import { projects } from '@/lib/projects';
 
@@ -10,56 +12,31 @@ import { ProjectPanel } from './ProjectPanel';
 export function Work() {
     const root = useRef<HTMLElement>(null);
     const track = useRef<HTMLDivElement>(null);
+    const progress = useRef<HTMLDivElement>(null);
+    useReveal(root);
 
     useGSAP(
         () => {
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: '[data-work-header]',
-                    start: 'top 75%',
-                    end: '+=50%',
-                    scrub: true
-                }
-            })
-                .from('[data-title]', { opacity: 0, x: 250 })
-                .from('[data-subtitle]', { opacity: 0, y: 100 }, '+=0.5');
-
-            // Horizontal gallery on desktop; a plain vertical stack on small screens.
+            // Pinned horizontal gallery on large screens; a plain vertical stack elsewhere.
             const mm = gsap.matchMedia();
             mm.add(`${GALLERY_QUERY} and (prefers-reduced-motion: no-preference)`, () => {
                 const panels = gsap.utils.toArray<HTMLElement>('[data-panel]');
-                const horizontal = gsap.to(panels, {
+                gsap.to(panels, {
                     xPercent: -100 * (panels.length - 1),
                     ease: 'none',
                     scrollTrigger: {
                         trigger: track.current,
                         pin: true,
-                        scrub: 0.1,
-                        snap: 1 / (panels.length - 1),
+                        scrub: 0.4,
+                        snap: {
+                            snapTo: 1 / (panels.length - 1),
+                            duration: { min: 0.2, max: 0.6 },
+                            ease: 'power2.inOut'
+                        },
                         end: () => `+=${track.current!.scrollWidth - window.innerWidth}`,
-                        invalidateOnRefresh: true
+                        invalidateOnRefresh: true,
+                        onUpdate: (self) => gsap.set(progress.current, { scaleX: self.progress })
                     }
-                });
-
-                panels.forEach((panel) => {
-                    gsap.timeline({
-                        scrollTrigger: {
-                            trigger: panel,
-                            containerAnimation: horizontal,
-                            start: 'left center',
-                            toggleActions: 'play pause resume reset'
-                        }
-                    })
-                        .from(panel.querySelector('[data-card]'), {
-                            opacity: 0,
-                            x: 100,
-                            duration: 1.5
-                        })
-                        .from(
-                            panel.querySelector('img'),
-                            { clipPath: 'inset(0% 0% 0% 100%)', scale: 1.3, duration: 1.5 },
-                            '<'
-                        );
                 });
             });
         },
@@ -67,30 +44,38 @@ export function Work() {
     );
 
     return (
-        <section ref={root} id="work" aria-labelledby="work-title">
-            <header
-                data-work-header
-                className="relative flex flex-col items-center overflow-hidden px-4 pt-12">
+        <section ref={root} id="work" aria-labelledby="work-title" className="scroll-mt-14">
+            <header className="mx-auto max-w-[100rem] gutter pb-10 lg:pb-4">
+                <SectionLabel index="02" data-reveal>
+                    Selected work
+                </SectionLabel>
                 <h2
                     id="work-title"
-                    data-title
-                    className="absolute top-12 text-display-sm leading-normal font-thin text-steel">
-                    Selected
+                    data-reveal
+                    className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em]">
+                    Things I&rsquo;ve built
                 </h2>
-                <p data-subtitle className="text-display leading-[2.5] font-black uppercase">
-                    Projects
-                </p>
             </header>
 
-            <div ref={track} className="flex flex-col gallery:h-svh gallery:w-max gallery:flex-row">
-                {projects.map((project) => (
-                    <div
-                        key={project.title}
-                        data-panel
-                        className="flex w-full items-center justify-center overflow-hidden px-4 py-6 sm:px-8 sm:py-10 gallery:h-svh gallery:w-screen gallery:p-0">
-                        <ProjectPanel project={project} />
+            <div ref={track} className="relative gallery:h-svh gallery:overflow-hidden">
+                <div className="flex flex-col gap-6 gallery:h-full gallery:w-max gallery:flex-row gallery:gap-0">
+                    {projects.map((project, i) => (
+                        <div
+                            key={project.title}
+                            data-panel
+                            className="flex w-full justify-center gutter gallery:h-full gallery:w-screen gallery:pt-20 gallery:pb-14">
+                            <ProjectPanel project={project} index={i} total={projects.length} />
+                        </div>
+                    ))}
+                </div>
+
+                <div
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-6 hidden gutter gallery:block">
+                    <div className="h-px w-full bg-line">
+                        <div ref={progress} className="h-full origin-left scale-x-0 bg-accent" />
                     </div>
-                ))}
+                </div>
             </div>
         </section>
     );

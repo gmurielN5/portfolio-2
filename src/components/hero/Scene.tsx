@@ -8,21 +8,23 @@ import { Suspense } from 'react';
 import { Bounds } from './Bounds';
 import { WordSpheres } from './WordSpheres';
 
-const COLORS = ['#F24D2E', '#46F248', '#16D6F2', '#F22287', '#F28B3A'];
-const WORDS = ['JAVASCRIPT', 'CSS', 'HTML', 'Node.Js', 'Three.js'];
+// Single-accent palette: cobalt, a lighter cobalt and cool white.
+const COLORS = ['#4F6BFF', '#4F6BFF', '#8FA0FF', '#E8ECF5'];
+const WORDS = ['REACT', 'TYPESCRIPT', 'WEBGL', 'THREE.JS', 'GSAP', 'NODE.JS', 'REAL-TIME'];
 
 export default function Scene() {
     return (
         <Canvas
             dpr={[1, 2]}
-            camera={{ position: [0, 0, 5], fov: 75 }}
+            camera={{ position: [0, 0, 5], fov: 75, near: 2.5 }}
             gl={{ antialias: false, stencil: false, powerPreference: 'high-performance' }}>
-            <color attach="background" args={['#020209']} />
+            <color attach="background" args={['#0b1020']} />
             <Suspense fallback={null}>
-                <Stars radius={400} factor={10} count={3000} />
-                <Physics>
+                <Stars radius={400} factor={8} count={2500} saturation={0} fade />
+                {/* Zero gravity: words drift and bounce inside the viewport box. */}
+                <Physics gravity={[0, 0, 0]}>
                     <Bounds />
-                    <WordSpheres colors={COLORS} words={WORDS} count={20} />
+                    <WordSpheres colors={COLORS} words={WORDS} count={9} />
                 </Physics>
             </Suspense>
         </Canvas>

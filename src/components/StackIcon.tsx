@@ -53,6 +53,8 @@ const icons = {
 
 export type StackId = keyof typeof icons;
 
+export const stackLabel = (id: StackId) => icons[id].label;
+
 interface StackIconProps {
     id: StackId;
     size?: number;

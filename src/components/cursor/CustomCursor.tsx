@@ -65,33 +65,28 @@ function Cursor() {
             className="pointer-events-none fixed top-0 left-0 z-1000 transition-opacity duration-200"
             style={{ opacity: visible ? 1 : 0 }}>
             <div className="-translate-x-1/2 -translate-y-1/2">
-                {variant === 'scroll' && <ScrollCursor />}
                 {variant === 'link' && <LinkCursor />}
-                {variant === 'default' && <span className="block size-5 rounded-full bg-mist" />}
+                {variant === 'default' && (
+                    <span className="block size-3 rounded-full bg-fg ring-4 ring-accent-soft" />
+                )}
             </div>
         </div>
     );
 }
 
-function ScrollCursor() {
-    return (
-        <span className="flex size-48 items-center justify-center rounded-full border border-mist font-display text-xl tracking-wide">
-            Scroll
-        </span>
-    );
-}
-
 function LinkCursor() {
     return (
-        <svg viewBox="0 0 500 500" className="size-36 animate-spin-slow">
+        <svg
+            viewBox="0 0 500 500"
+            className="size-32 animate-spin-slow rounded-full bg-accent/90 shadow-accent backdrop-blur">
             <defs>
                 <path id="cursor-circle" d="M250,400 a150,150 0 0,1 0,-300 a150,150 0 0,1 0,300Z" />
             </defs>
             <text
                 textLength="900"
-                fontSize="64"
-                className="fill-mist stroke-ink font-display tracking-wide">
-                <textPath href="#cursor-circle">View Project · View Project ·</textPath>
+                fontSize="44"
+                className="fill-white font-mono font-medium uppercase">
+                <textPath href="#cursor-circle">View project · View project ·</textPath>
             </text>
         </svg>
     );

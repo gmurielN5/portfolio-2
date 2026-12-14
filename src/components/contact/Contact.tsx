@@ -3,9 +3,8 @@
 import { useActionState, useRef } from 'react';
 
 import { sendContact, type ContactState } from '@/app/actions';
-import { StackIcon } from '@/components/StackIcon';
-import { gsap, useGSAP } from '@/lib/gsap';
-import { GITHUB_PROFILE } from '@/lib/projects';
+import { SectionLabel } from '@/components/SectionLabel';
+import { useReveal } from '@/hooks/useReveal';
 
 import { ContactForm } from './ContactForm';
 
@@ -14,66 +13,52 @@ const initialState: ContactState = { status: 'idle' };
 export function Contact() {
     const root = useRef<HTMLElement>(null);
     const [state, formAction, pending] = useActionState(sendContact, initialState);
-
-    useGSAP(
-        () => {
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: root.current,
-                    start: 'top center',
-                    end: 'center center',
-                    scrub: true
-                }
-            })
-                .from('[data-heading]', { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 })
-                .from('[data-subheading]', { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 }, '<50%')
-                .from('[data-social]', { opacity: 0, y: 100 }, '+=0.3')
-                .from('[data-form]', { opacity: 0 }, '<');
-        },
-        { scope: root }
-    );
+    useReveal(root);
 
     return (
-        <footer
-            ref={root}
-            id="contact"
-            className="mx-auto flex min-h-svh w-full max-w-7xl flex-col justify-center gap-10 px-5 py-16 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:px-16">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-6">
-                {/* Reads bottom-to-top on large screens; writing-mode keeps the box size honest. */}
-                <div className="lg:rotate-180 lg:[writing-mode:vertical-rl]">
-                    <h2
-                        data-heading
-                        className="text-[clamp(2.75rem,8vw,8.5rem)] leading-[1.1] font-black uppercase">
+        <footer ref={root} id="contact" className="scroll-mt-14 pt-20 sm:pt-24 lg:pt-20">
+            <div className="mx-auto grid max-w-[100rem] gap-10 gutter lg:grid-cols-12 lg:items-center lg:gap-8">
+                {/* On large screens the heading sits beside the form so it all fits one screen. */}
+                <div className="lg:col-span-5">
+                    <SectionLabel index="03" data-reveal>
                         Contact
+                    </SectionLabel>
+                    <h2
+                        data-reveal
+                        className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em] text-balance lg:text-[clamp(2.75rem,4.6vw,5rem)]">
+                        Let&rsquo;s build something <span className="text-accent">together.</span>
                     </h2>
                     <p
-                        data-subheading
-                        className="font-display text-[clamp(2rem,6vw,6rem)] leading-none">
-                        me
+                        data-reveal
+                        className="mt-6 max-w-md text-lead leading-relaxed text-muted lg:mt-8">
+                        Have a project, a role or just an idea you&rsquo;d like to explore? Send a
+                        message and I&rsquo;ll get back to you.
                     </p>
                 </div>
-                <div data-social>
-                    <a
-                        href={GITHUB_PROFILE}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub profile"
-                        className="inline-flex size-11 items-center justify-center hover:text-slate">
-                        <StackIcon id="github" size={32} />
-                    </a>
+
+                <div
+                    data-reveal
+                    className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6 lg:col-span-7">
+                    {state.status === 'success' ? (
+                        <p
+                            role="status"
+                            className="py-16 text-center font-display text-h3 leading-tight font-semibold tracking-tight">
+                            {state.message}
+                        </p>
+                    ) : (
+                        <ContactForm action={formAction} pending={pending} state={state} />
+                    )}
                 </div>
             </div>
 
-            <div data-form className="w-full lg:flex-1">
-                {state.status === 'success' ? (
-                    <p
-                        role="status"
-                        className="font-display text-[clamp(2rem,6vw,5rem)] leading-none">
-                        {state.message}
-                    </p>
-                ) : (
-                    <ContactForm action={formAction} pending={pending} state={state} />
-                )}
+            <div className="mx-auto mt-14 flex max-w-[100rem] flex-col gap-3 border-t border-line gutter py-5 text-sm text-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
+                <p>© {new Date().getFullYear()} Muriel Ganne</p>
+                <a
+                    href="#top"
+                    aria-label="Back to top"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-line text-lg transition-colors hover:border-fg hover:text-fg">
+                    ↑
+                </a>
             </div>
         </footer>
     );

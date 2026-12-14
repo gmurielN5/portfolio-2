@@ -8,15 +8,22 @@ interface ContactFormProps {
     state: ContactState;
 }
 
-const fields: { name: ContactField; label: string; type?: string; multiline?: boolean }[] = [
-    { name: 'name', label: 'Name', type: 'text' },
-    { name: 'email', label: 'Email', type: 'email' },
+const fields: {
+    name: ContactField;
+    label: string;
+    type?: string;
+    autoComplete?: string;
+    multiline?: boolean;
+    half?: boolean;
+}[] = [
+    { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', half: true },
+    { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', half: true },
     { name: 'subject', label: 'Subject', type: 'text' },
     { name: 'message', label: 'Message', multiline: true }
 ];
 
 const inputClass =
-    'w-full border border-mist bg-transparent p-4 text-mist outline-none transition-colors focus:bg-mist focus:text-ink aria-invalid:border-red-400';
+    'w-full rounded-xl border border-line bg-bg px-4 text-fg outline-none transition-colors placeholder:text-muted/60 hover:border-muted focus:border-accent focus:ring-4 focus:ring-accent-soft aria-invalid:border-red-400';
 
 export function ContactForm({ action, pending, state }: ContactFormProps) {
     const errors = state.status === 'error' ? state.fieldErrors : undefined;
@@ -27,29 +34,33 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
         <form
             key={JSON.stringify(values)}
             action={action}
-            className="relative flex flex-col gap-2 pb-28"
+            className="relative grid gap-4 sm:grid-cols-2"
             noValidate>
-            {fields.map(({ name, label, type, multiline }) => {
+            {fields.map(({ name, label, type, autoComplete, multiline, half }) => {
                 const error = errors?.[name]?.[0];
                 const common = {
                     id: name,
                     name,
                     required: true,
+                    autoComplete,
                     defaultValue: values?.[name],
                     'aria-invalid': error ? true : undefined,
                     'aria-describedby': error ? `${name}-error` : undefined,
-                    className: clsx(inputClass, multiline ? 'h-48 resize-none sm:h-64' : 'h-12')
+                    className: clsx(
+                        inputClass,
+                        multiline ? 'h-32 resize-none py-3 sm:h-36' : 'h-11'
+                    )
                 };
                 return (
-                    <div key={name}>
-                        <label
-                            htmlFor={name}
-                            className="font-display text-xl leading-[2.75rem] sm:text-2xl sm:leading-[3rem]">
-                            {label}:
+                    <div
+                        key={name}
+                        className={clsx('flex flex-col gap-1.5', !half && 'sm:col-span-2')}>
+                        <label htmlFor={name} className="text-sm font-medium">
+                            {label}
                         </label>
                         {multiline ? <textarea {...common} /> : <input type={type} {...common} />}
                         {error && (
-                            <p id={`${name}-error`} className="mt-1 text-sm text-red-400">
+                            <p id={`${name}-error`} className="text-sm text-red-400">
                                 {error}
                             </p>
                         )}
@@ -67,18 +78,21 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                 className="absolute -left-[9999px] size-px opacity-0"
             />
 
-            {state.status === 'error' && !errors && (
-                <p role="alert" className="text-sm text-red-400">
-                    {state.message}
-                </p>
-            )}
-
-            <button
-                type="submit"
-                disabled={pending}
-                className="absolute right-0 bottom-0 size-20 rounded-full bg-mist font-display text-2xl text-ink transition-colors duration-700 hover:bg-slate disabled:opacity-60 sm:size-24">
-                {pending ? 'Sending…' : 'Send'}
-            </button>
+            <div className="flex flex-col-reverse gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                {state.status === 'error' && !errors ? (
+                    <p role="alert" className="text-sm text-red-400">
+                        {state.message}
+                    </p>
+                ) : (
+                    <p className="text-sm text-muted">All fields are required.</p>
+                )}
+                <button
+                    type="submit"
+                    disabled={pending}
+                    className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-7 font-medium text-white shadow-accent transition-colors hover:bg-fg hover:text-bg disabled:opacity-60">
+                    {pending ? 'Sending…' : 'Send message'}
+                </button>
+            </div>
         </form>
     );
 }

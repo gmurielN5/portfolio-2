@@ -2,7 +2,7 @@
 
 import { createContext, use, useState, type ReactNode } from 'react';
 
-export type CursorVariant = 'default' | 'scroll' | 'link';
+export type CursorVariant = 'default' | 'link';
 
 interface CursorContextValue {
     variant: CursorVariant;

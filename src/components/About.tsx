@@ -2,65 +2,69 @@
 
 import { useRef } from 'react';
 
-import { gsap, useGSAP } from '@/lib/gsap';
+import { SectionLabel } from '@/components/SectionLabel';
+import { useReveal } from '@/hooks/useReveal';
 
-const LINES = [
-    'With a passion for design,',
-    'animation and interaction.',
-    'Self-taught programmer',
-    'who love to solve challenging',
-    'problems and learn the latest',
-    'technologies.'
+const FACTS = [
+    {
+        title: 'Focus',
+        body: 'Real-time dashboards, control surfaces and monitoring tools, plus interactive 3D and motion for the web.'
+    },
+    {
+        title: 'Toolkit',
+        body: 'React, TypeScript, Next.js, Node.js, Three.js / React Three Fiber, GSAP, Tailwind CSS.'
+    },
+    {
+        title: 'Background',
+        body: 'Trained in fine arts and fashion marketing, then years of brand and digital design before moving into code.'
+    }
 ];
 
 export function About() {
     const root = useRef<HTMLElement>(null);
-
-    useGSAP(
-        () => {
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: root.current,
-                    start: 'top 75%',
-                    end: 'center center',
-                    scrub: true
-                }
-            })
-                .from('[data-title]', { opacity: 0, x: 250 })
-                .from('[data-subtitle]', { opacity: 0, y: 100 }, '+=0.5')
-                .from('[data-line]', { opacity: 0, y: 100, stagger: 0.3 });
-        },
-        { scope: root }
-    );
+    useReveal(root);
 
     return (
         <section
             ref={root}
             id="about"
-            className="flex min-h-svh w-full items-center justify-center px-4 py-16 sm:px-8">
-            <div className="w-full max-w-6xl rounded-xl bg-ink px-5 py-10 shadow-card sm:p-10 md:w-4/5">
-                <header className="relative flex flex-col items-center overflow-hidden">
+            aria-labelledby="about-title"
+            className="mx-auto max-w-[100rem] scroll-mt-14 gutter py-24 sm:py-32 lg:py-40">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+                <SectionLabel index="01" className="lg:col-span-3" data-reveal>
+                    About
+                </SectionLabel>
+
+                <div className="lg:col-span-9">
                     <h2
-                        data-title
-                        className="absolute top-0 text-display-sm leading-normal font-thin text-steel">
-                        Full Stack
+                        id="about-title"
+                        data-reveal
+                        className="font-display text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance">
+                        I build interfaces for software that runs live,{' '}
+                        <span className="text-muted">
+                            where every millisecond, every state change and every pixel of motion is
+                            felt by the person using it.
+                        </span>
                     </h2>
+
                     <p
-                        data-subtitle
-                        className="text-display leading-[2.5] font-black text-mist uppercase">
-                        Developer
+                        data-reveal
+                        className="mt-8 max-w-2xl text-lead leading-relaxed text-muted sm:mt-10">
+                        My path into code came through design, so I sit comfortably between the
+                        Figma file and the render loop: shaping components, systems and animation
+                        that feel as good as they look.
                     </p>
-                </header>
-                <div>
-                    {LINES.map((line) => (
-                        <div key={line} className="overflow-hidden py-2 text-center">
-                            <p
-                                data-line
-                                className="text-sm leading-[1.8] tracking-[0.15em] uppercase sm:text-base md:text-lg md:tracking-[0.2rem]">
-                                {line}
-                            </p>
-                        </div>
-                    ))}
+
+                    <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-card sm:mt-20 sm:grid-cols-3">
+                        {FACTS.map(({ title, body }) => (
+                            <div key={title} data-reveal className="bg-bg p-6 sm:p-7">
+                                <dt className="font-mono text-xs tracking-[0.08em] text-accent uppercase">
+                                    {title}
+                                </dt>
+                                <dd className="mt-3 leading-relaxed">{body}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
             </div>
         </section>

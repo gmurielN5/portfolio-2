@@ -1,59 +1,80 @@
 'use client';
 
 import Image from 'next/image';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 import { useCursorHover } from '@/components/cursor/CursorProvider';
-import { StackIcon } from '@/components/StackIcon';
+import { StackIcon, stackLabel } from '@/components/StackIcon';
 import type { Project } from '@/lib/projects';
 
-export function ProjectPanel({ project }: { project: Project }) {
+interface ProjectPanelProps {
+    project: Project;
+    index: number;
+    total: number;
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
     const { title, services, description, stack, image, link, repo } = project;
     const linkHover = useCursorHover('link');
 
     return (
-        <article
-            data-card
-            className="grid w-full max-w-3xl gap-5 rounded-xl bg-ink p-5 shadow-card sm:p-8 gallery:h-[90%] gallery:w-[90%] gallery:max-w-none gallery:grid-cols-[minmax(16rem,1fr)_3fr] gallery:grid-rows-[auto_minmax(0,1fr)] gallery:gap-x-8">
-            <h3 className="text-center font-display text-[clamp(3rem,12vw,5rem)] leading-none sm:text-left gallery:col-span-2 gallery:text-[clamp(3.5rem,6vw,7rem)]">
-                {title}
-            </h3>
-
-            <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left gallery:min-h-0 gallery:justify-between">
-                <ul className="hidden sm:block">
-                    {services.map((service) => (
-                        <li
-                            key={service}
-                            className="text-sm leading-normal font-extralight tracking-[0.2rem] uppercase">
-                            {service}
-                        </li>
-                    ))}
-                </ul>
-
-                <p className="max-w-prose text-sm leading-[1.8] tracking-[0.12em] sm:text-base gallery:text-sm gallery:tracking-[0.2rem]">
-                    {description}
-                </p>
-
+        <article className="grid w-full max-w-3xl gap-6 rounded-3xl border border-line bg-surface p-4 shadow-card sm:p-6 gallery:h-full gallery:max-w-none gallery:grid-cols-[minmax(19rem,1fr)_2.4fr] gallery:gap-8 gallery:p-8">
+            <div className="flex flex-col gap-6 p-2 sm:p-0 gallery:min-h-0 gallery:justify-between">
                 <div>
-                    <h4 className="font-display text-2xl">Stack</h4>
-                    <ul className="mt-2 flex flex-wrap justify-center gap-3 text-mist sm:justify-start">
-                        {stack.map((id) => (
-                            <li key={id}>
-                                <StackIcon id={id} />
+                    <p className="label">
+                        <span className="text-fg">{pad(index + 1)}</span> / {pad(total)}
+                    </p>
+                    <h3 className="mt-4 font-display text-h3 leading-none font-semibold tracking-[-0.03em]">
+                        {title}
+                    </h3>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                        {services.map((service) => (
+                            <li
+                                key={service}
+                                className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                                {service}
                             </li>
                         ))}
                     </ul>
                 </div>
 
-                {repo && (
-                    <a
-                        href={repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 font-display text-2xl hover:text-slate">
-                        <StackIcon id="github" />
-                        Source code
-                    </a>
-                )}
+                <p className="max-w-prose leading-relaxed text-muted">{description}</p>
+
+                <div className="flex flex-col gap-6">
+                    <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+                        {stack.map((id) => (
+                            <li
+                                key={id}
+                                className="inline-flex items-center gap-2 rounded-lg bg-surface-2 px-2.5 py-1.5 text-xs">
+                                <StackIcon id={id} size={14} className="text-accent" />
+                                {stackLabel(id)}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-3">
+                        <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-fg px-5 text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white hover:shadow-accent">
+                            View project
+                            <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
+                        {repo && (
+                            <a
+                                href={repo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-fg">
+                                <StackIcon id="github" size={16} />
+                                Source
+                            </a>
+                        )}
+                    </div>
+                </div>
             </div>
 
             <a
@@ -61,14 +82,15 @@ export function ProjectPanel({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${title}`}
-                className="relative row-start-2 block aspect-video overflow-hidden rounded-xl gallery:row-start-auto gallery:aspect-auto"
+                tabIndex={-1}
+                className="group relative order-first block aspect-video overflow-hidden rounded-2xl bg-surface-2 gallery:order-none gallery:aspect-auto"
                 {...linkHover}>
                 <Image
                     src={image}
                     alt={`${title} screenshot`}
                     fill
                     sizes="(min-width: 1024px) 65vw, (min-width: 832px) 768px, 92vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
                 />
             </a>
         </article>

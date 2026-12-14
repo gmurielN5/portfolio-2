@@ -17,7 +17,7 @@ export const projects: Project[] = [
         title: 'Hub',
         services: ['Front-End', 'Back-End'],
         description:
-            'A real-time communication platform leveraging WebRTC and Socket.IO to provide video, audio and chat communication.',
+            'Real-time video, audio and chat platform for live client sessions, built on WebRTC and Socket.IO with a React dashboard.',
         stack: ['webrtc', 'socketio', 'react', 'aws', 'tailwind'],
         image: '/images/hub.jpg',
         link: 'https://www.mgan.xyz/dashboard'
@@ -26,7 +26,7 @@ export const projects: Project[] = [
         title: 'Ecommerce',
         services: ['Front-End'],
         description:
-            'E-commerce platform, built with React, Redux, TypeScript, Firebase for authentication, and styled-components for CSS.',
+            'Online storefront with Stripe checkout, Firebase authentication and installable PWA support, written in React, Redux and TypeScript.',
         stack: ['typescript', 'react', 'redux', 'firebase', 'stripe', 'styledcomponents', 'pwa'],
         image: '/images/giseleganne.jpg',
         link: 'https://gisele-shop.netlify.app'
@@ -35,7 +35,7 @@ export const projects: Project[] = [
         title: 'Voice',
         services: ['Front-End', 'Back-End'],
         description:
-            'MERN application using React latest hooks and context on the Front-end, RESTful API and user authentication with Node.js, Express.js, MongoDB on the Back-end.',
+            'Full-stack MERN publishing app: a RESTful Node and Express API with user authentication, and a React front end built on hooks and context.',
         stack: ['nodejs', 'express', 'mongodb', 'react', 'bootstrap'],
         image: '/images/voice.jpg',
         link: 'https://mern-app-front-end.onrender.com',
@@ -45,7 +45,7 @@ export const projects: Project[] = [
         title: 'Chat App',
         services: ['Front-End', 'Back-End'],
         description:
-            'A web-based messaging application that delivers messages instantaneously. Built with React, Socket.io, Node.js and Redis.',
+            'Messaging app that delivers messages instantly over Socket.IO, backed by Redis and containerised with Docker.',
         stack: ['nodejs', 'socketio', 'redis', 'docker', 'react'],
         image: '/images/socketio.jpg',
         link: 'https://github.com/gmurielN5/chatBot',
@@ -53,31 +53,27 @@ export const projects: Project[] = [
     },
     {
         title: 'News aggregator',
-        services: ['Mobile app development'],
+        services: ['Mobile'],
         description:
-            'Built with React Native, the mobile app fetch the latest news from an external API.',
+            'React Native mobile app that pulls the latest headlines from an external news API.',
         stack: ['react'],
         image: '/images/newsapp.jpg',
         link: 'https://expo.dev/@mganne/newsApp'
     },
     {
         title: 'Connect 4 Game',
-        services: ['Interactive 3D Design'],
-        description: 'Four in row interactive 3D Game.',
+        services: ['Interactive 3D'],
+        description:
+            'A playful take on Connect Four, rendered as a fully interactive 3D scene in Three.js.',
         stack: ['javascript', 'threejs'],
         image: '/images/game.jpg',
         link: 'https://mg-connect4.netlify.app/'
     },
     {
         title: 'Eshvi',
-        services: [
-            'Prototyping',
-            'Web development',
-            'Print&Digital design',
-            'Digital marketing',
-            'Brand identity'
-        ],
-        description: 'Prototyped and designed e-commerce website with Shopify CMS',
+        services: ['Brand identity', 'Prototyping', 'Web development'],
+        description:
+            'Brand identity, prototypes and a Shopify storefront, designed end to end from print to digital.',
         stack: ['shopify', 'photoshop', 'illustrator', 'adobexd'],
         image: '/images/eshvi.jpg',
         link: 'https://www.eshvi.co.uk/'
