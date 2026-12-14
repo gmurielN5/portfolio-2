@@ -38,11 +38,13 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                     defaultValue: values?.[name],
                     'aria-invalid': error ? true : undefined,
                     'aria-describedby': error ? `${name}-error` : undefined,
-                    className: clsx(inputClass, multiline ? 'h-64 resize-none' : 'h-11')
+                    className: clsx(inputClass, multiline ? 'h-48 resize-none sm:h-64' : 'h-12')
                 };
                 return (
                     <div key={name}>
-                        <label htmlFor={name} className="font-display text-2xl leading-[3rem]">
+                        <label
+                            htmlFor={name}
+                            className="font-display text-xl leading-[2.75rem] sm:text-2xl sm:leading-[3rem]">
                             {label}:
                         </label>
                         {multiline ? <textarea {...common} /> : <input type={type} {...common} />}
@@ -74,7 +76,7 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
             <button
                 type="submit"
                 disabled={pending}
-                className="absolute right-0 bottom-0 size-24 rounded-full bg-mist font-display text-2xl text-ink transition-colors duration-700 hover:bg-slate disabled:opacity-60">
+                className="absolute right-0 bottom-0 size-20 rounded-full bg-mist font-display text-2xl text-ink transition-colors duration-700 hover:bg-slate disabled:opacity-60 sm:size-24">
                 {pending ? 'Sending…' : 'Send'}
             </button>
         </form>

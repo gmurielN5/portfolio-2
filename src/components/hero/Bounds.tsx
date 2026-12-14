@@ -2,23 +2,30 @@
 
 import { useFrame, useThree } from '@react-three/fiber';
 import { BallCollider, CuboidCollider, RigidBody, type RapierRigidBody } from '@react-three/rapier';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 const DEPTH = 10;
 const THICKNESS = 0.5;
+
+// Park the pointer ball far outside the box when there is no hovering pointer (touch screens),
+// otherwise it would sit in the middle of the scene forever.
+const PARKED = { x: 0, y: 1000, z: 0 };
 
 /** Invisible box matching the viewport, plus a kinematic ball that follows the pointer. */
 export function Bounds() {
     const viewport = useThree((s) => s.viewport);
     const pointer = useRef<RapierRigidBody>(null);
+    const [hasHover] = useState(() => window.matchMedia('(hover: hover)').matches);
     const halfH = viewport.height / 2;
+    // Side walls follow the visible width so spheres stay on screen in portrait too.
+    const halfW = Math.max(viewport.width / 2, 2);
 
     useFrame(({ pointer: p }) => {
-        pointer.current?.setNextKinematicTranslation({
-            x: (p.x * viewport.width) / 2,
-            y: (p.y * viewport.height) / 2,
-            z: 0.5
-        });
+        pointer.current?.setNextKinematicTranslation(
+            hasHover
+                ? { x: (p.x * viewport.width) / 2, y: (p.y * viewport.height) / 2, z: 0.5 }
+                : PARKED
+        );
     });
 
     return (
@@ -26,29 +33,29 @@ export function Bounds() {
             <RigidBody type="fixed" colliders={false}>
                 {/* floor + ceiling */}
                 <CuboidCollider
-                    args={[DEPTH, THICKNESS, DEPTH]}
+                    args={[halfW, THICKNESS, DEPTH]}
                     position={[0, -halfH - THICKNESS, 0]}
                 />
                 <CuboidCollider
-                    args={[DEPTH, THICKNESS, DEPTH]}
+                    args={[halfW, THICKNESS, DEPTH]}
                     position={[0, halfH + THICKNESS, 0]}
                 />
                 {/* left + right */}
                 <CuboidCollider
                     args={[THICKNESS, halfH, DEPTH]}
-                    position={[-DEPTH - THICKNESS, 0, 0]}
+                    position={[-halfW - THICKNESS, 0, 0]}
                 />
                 <CuboidCollider
                     args={[THICKNESS, halfH, DEPTH]}
-                    position={[DEPTH + THICKNESS, 0, 0]}
+                    position={[halfW + THICKNESS, 0, 0]}
                 />
                 {/* back + front */}
                 <CuboidCollider
-                    args={[DEPTH, halfH, THICKNESS]}
+                    args={[halfW, halfH, THICKNESS]}
                     position={[0, 0, -DEPTH - THICKNESS]}
                 />
                 <CuboidCollider
-                    args={[DEPTH, halfH, THICKNESS]}
+                    args={[halfW, halfH, THICKNESS]}
                     position={[0, 0, DEPTH + THICKNESS]}
                 />
             </RigidBody>

@@ -34,7 +34,12 @@ function spherePoints(radius: number, rings: number): Vector3[] {
     return points;
 }
 
-function createSpheres(count: number, colors: string[], words: string[]): SphereConfig[] {
+function createSpheres(
+    count: number,
+    colors: string[],
+    words: string[],
+    halfWidth: number
+): SphereConfig[] {
     return Array.from({ length: count }, () => {
         const radius = Math.floor(Math.random() * 15 + 5);
         return {
@@ -43,7 +48,7 @@ function createSpheres(count: number, colors: string[], words: string[]): Sphere
             color: pick(colors),
             word: pick(words),
             points: spherePoints(radius, Math.floor(Math.random() * 5 + 3)),
-            x: 4 - Math.random() * 8
+            x: (Math.random() * 2 - 1) * halfWidth * 0.8
         };
     });
 }
@@ -56,8 +61,8 @@ interface WordSpheresProps {
 
 export function WordSpheres({ count, colors, words }: WordSpheresProps) {
     // Random layout is generated once per mount (lazy state initialiser keeps render pure).
-    const [spheres] = useState(() => createSpheres(count, colors, words));
-    const height = useThree((s) => s.viewport.height);
+    const { width, height } = useThree((s) => s.viewport);
+    const [spheres] = useState(() => createSpheres(count, colors, words, Math.min(width / 2, 4)));
 
     return spheres.map((sphere, i) => (
         <RigidBody key={i} colliders={false} position={[sphere.x, height, 0]}>

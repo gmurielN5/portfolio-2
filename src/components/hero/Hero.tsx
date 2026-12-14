@@ -41,7 +41,7 @@ export function Hero() {
             </div>
             <Loader />
 
-            <h1 className="pointer-events-none absolute top-24 left-6 z-10 font-display text-8xl leading-none uppercase text-shadow-lg md:left-20 md:text-[7rem]">
+            <h1 className="pointer-events-none absolute top-[max(4.5rem,12svh)] left-6 z-10 font-display text-[clamp(3.5rem,min(22vw,17svh),8rem)] leading-[0.95] uppercase text-shadow-lg sm:left-12 lg:left-20">
                 {LINES.map((line) => (
                     <span key={line} data-hero-line className="block">
                         {[...line].map((char, i) => (
@@ -58,7 +58,7 @@ export function Hero() {
 
             <div
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 z-10 h-[35%]"
+                className="absolute inset-x-0 bottom-0 z-10 hidden h-[35%] pointer-fine:block"
                 {...scrollHover}
             />
         </section>

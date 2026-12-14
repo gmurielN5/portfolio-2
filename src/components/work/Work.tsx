@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 
-import { gsap, useGSAP } from '@/lib/gsap';
+import { GALLERY_QUERY, gsap, useGSAP } from '@/lib/gsap';
 import { projects } from '@/lib/projects';
 
 import { ProjectPanel } from './ProjectPanel';
@@ -26,7 +26,7 @@ export function Work() {
 
             // Horizontal gallery on desktop; a plain vertical stack on small screens.
             const mm = gsap.matchMedia();
-            mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+            mm.add(`${GALLERY_QUERY} and (prefers-reduced-motion: no-preference)`, () => {
                 const panels = gsap.utils.toArray<HTMLElement>('[data-panel]');
                 const horizontal = gsap.to(panels, {
                     xPercent: -100 * (panels.length - 1),
@@ -70,24 +70,24 @@ export function Work() {
         <section ref={root} id="work" aria-labelledby="work-title">
             <header
                 data-work-header
-                className="relative flex flex-col items-center overflow-hidden pt-12">
+                className="relative flex flex-col items-center overflow-hidden px-4 pt-12">
                 <h2
                     id="work-title"
                     data-title
-                    className="absolute top-12 text-[7.5vw] leading-normal font-thin text-steel">
+                    className="absolute top-12 text-display-sm leading-normal font-thin text-steel">
                     Selected
                 </h2>
-                <p data-subtitle className="text-[8vw] leading-[2.5] font-black uppercase">
+                <p data-subtitle className="text-display leading-[2.5] font-black uppercase">
                     Projects
                 </p>
             </header>
 
-            <div ref={track} className="flex flex-col md:h-svh md:w-max md:flex-row">
+            <div ref={track} className="flex flex-col gallery:h-svh gallery:w-max gallery:flex-row">
                 {projects.map((project) => (
                     <div
                         key={project.title}
                         data-panel
-                        className="flex w-full items-center justify-center overflow-hidden py-6 md:h-svh md:w-screen md:py-0">
+                        className="flex w-full items-center justify-center overflow-hidden px-4 py-6 sm:px-8 sm:py-10 gallery:h-svh gallery:w-screen gallery:p-0">
                         <ProjectPanel project={project} />
                     </div>
                 ))}

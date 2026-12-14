@@ -37,17 +37,17 @@ export function About() {
         <section
             ref={root}
             id="about"
-            className="flex min-h-svh w-full items-center justify-center px-4 pt-12">
-            <div className="w-full max-w-6xl rounded-xl bg-ink p-8 shadow-card md:w-4/5">
+            className="flex min-h-svh w-full items-center justify-center px-4 py-16 sm:px-8">
+            <div className="w-full max-w-6xl rounded-xl bg-ink px-5 py-10 shadow-card sm:p-10 md:w-4/5">
                 <header className="relative flex flex-col items-center overflow-hidden">
                     <h2
                         data-title
-                        className="absolute top-0 text-[7.5vw] leading-normal font-thin text-steel">
+                        className="absolute top-0 text-display-sm leading-normal font-thin text-steel">
                         Full Stack
                     </h2>
                     <p
                         data-subtitle
-                        className="text-[8vw] leading-[2.5] font-black text-mist uppercase">
+                        className="text-display leading-[2.5] font-black text-mist uppercase">
                         Developer
                     </p>
                 </header>
@@ -56,7 +56,7 @@ export function About() {
                         <div key={line} className="overflow-hidden py-2 text-center">
                             <p
                                 data-line
-                                className="text-sm leading-[1.8] tracking-[0.2rem] uppercase md:text-lg">
+                                className="text-sm leading-[1.8] tracking-[0.15em] uppercase sm:text-base md:text-lg md:tracking-[0.2rem]">
                                 {line}
                             </p>
                         </div>

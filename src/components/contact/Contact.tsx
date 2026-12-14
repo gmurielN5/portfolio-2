@@ -37,29 +37,38 @@ export function Contact() {
         <footer
             ref={root}
             id="contact"
-            className="flex min-h-svh w-full flex-col items-center justify-center gap-8 px-6 py-16 lg:flex-row">
-            <div className="flex w-full flex-col justify-center px-2 lg:w-1/2 lg:-rotate-90">
-                <h2 data-heading className="text-[8vw] leading-[1.2] font-black uppercase">
-                    Contact
-                </h2>
-                <p data-subheading className="font-display text-[6vw] leading-none">
-                    me
-                </p>
-                <div data-social className="mt-4">
+            className="mx-auto flex min-h-svh w-full max-w-7xl flex-col justify-center gap-10 px-5 py-16 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:px-16">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-6">
+                {/* Reads bottom-to-top on large screens; writing-mode keeps the box size honest. */}
+                <div className="lg:rotate-180 lg:[writing-mode:vertical-rl]">
+                    <h2
+                        data-heading
+                        className="text-[clamp(2.75rem,8vw,8.5rem)] leading-[1.1] font-black uppercase">
+                        Contact
+                    </h2>
+                    <p
+                        data-subheading
+                        className="font-display text-[clamp(2rem,6vw,6rem)] leading-none">
+                        me
+                    </p>
+                </div>
+                <div data-social>
                     <a
                         href={GITHUB_PROFILE}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="GitHub profile"
-                        className="inline-block hover:text-slate">
+                        className="inline-flex size-11 items-center justify-center hover:text-slate">
                         <StackIcon id="github" size={32} />
                     </a>
                 </div>
             </div>
 
-            <div data-form className="w-full lg:w-1/2">
+            <div data-form className="w-full lg:flex-1">
                 {state.status === 'success' ? (
-                    <p role="status" className="font-display text-[6vw] leading-none">
+                    <p
+                        role="status"
+                        className="font-display text-[clamp(2rem,6vw,5rem)] leading-none">
                         {state.message}
                     </p>
                 ) : (

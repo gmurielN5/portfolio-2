@@ -33,12 +33,28 @@
     }
 }
 
+/*
+ * Horizontal project gallery: wide AND tall enough to show a full panel.
+ * Keep in sync with GALLERY_QUERY in src/lib/gsap.ts.
+ */
+@custom-variant gallery (@media (min-width: 64rem) and (min-height: 37.5rem));
+
+/* Fluid display sizes: grow with the viewport but stay readable on phones and sane on 4K. */
+@utility text-display-sm {
+    font-size: clamp(2.25rem, 7.5vw, 8rem);
+}
+@utility text-display {
+    font-size: clamp(2.75rem, 8vw, 9rem);
+}
+
 @layer base {
     html {
         color-scheme: dark;
         background: var(--color-ink);
         color: var(--color-mist);
-        overflow-x: hidden;
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
     }
 
     body {

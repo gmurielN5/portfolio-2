@@ -13,13 +13,13 @@ export function ProjectPanel({ project }: { project: Project }) {
     return (
         <article
             data-card
-            className="grid w-[90%] gap-4 rounded-xl bg-ink p-6 shadow-card md:h-[90%] md:grid-cols-[1fr_3fr] md:grid-rows-[auto_1fr] md:gap-x-6 md:p-8">
-            <h3 className="text-center font-display text-[12vw] leading-none md:col-span-2 md:text-left md:text-[6vw]">
+            className="grid w-full max-w-3xl gap-5 rounded-xl bg-ink p-5 shadow-card sm:p-8 gallery:h-[90%] gallery:w-[90%] gallery:max-w-none gallery:grid-cols-[minmax(16rem,1fr)_3fr] gallery:grid-rows-[auto_minmax(0,1fr)] gallery:gap-x-8">
+            <h3 className="text-center font-display text-[clamp(3rem,12vw,5rem)] leading-none sm:text-left gallery:col-span-2 gallery:text-[clamp(3.5rem,6vw,7rem)]">
                 {title}
             </h3>
 
-            <div className="flex flex-col items-center gap-6 text-center md:items-start md:justify-between md:text-left">
-                <ul className="hidden md:block">
+            <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left gallery:min-h-0 gallery:justify-between">
+                <ul className="hidden sm:block">
                     {services.map((service) => (
                         <li
                             key={service}
@@ -29,11 +29,13 @@ export function ProjectPanel({ project }: { project: Project }) {
                     ))}
                 </ul>
 
-                <p className="text-sm leading-[1.8] tracking-[0.2rem]">{description}</p>
+                <p className="max-w-prose text-sm leading-[1.8] tracking-[0.12em] sm:text-base gallery:text-sm gallery:tracking-[0.2rem]">
+                    {description}
+                </p>
 
                 <div>
                     <h4 className="font-display text-2xl">Stack</h4>
-                    <ul className="mt-2 flex flex-wrap justify-center gap-3 text-mist md:justify-start">
+                    <ul className="mt-2 flex flex-wrap justify-center gap-3 text-mist sm:justify-start">
                         {stack.map((id) => (
                             <li key={id}>
                                 <StackIcon id={id} />
@@ -59,13 +61,13 @@ export function ProjectPanel({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${title}`}
-                className="relative row-start-2 block aspect-video overflow-hidden rounded-xl md:row-start-auto md:aspect-auto"
+                className="relative row-start-2 block aspect-video overflow-hidden rounded-xl gallery:row-start-auto gallery:aspect-auto"
                 {...linkHover}>
                 <Image
                     src={image}
                     alt={`${title} screenshot`}
                     fill
-                    sizes="(min-width: 768px) 70vw, 90vw"
+                    sizes="(min-width: 1024px) 65vw, (min-width: 832px) 768px, 92vw"
                     className="object-cover"
                 />
             </a>
