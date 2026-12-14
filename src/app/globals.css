@@ -26,7 +26,6 @@
 
     --animate-rise: rise 1.1s var(--ease-out-expo) both;
     --animate-spin-slow: spin 10s linear infinite;
-    --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
 
     @keyframes rise {
         from {
@@ -36,16 +35,6 @@
         to {
             opacity: 1;
             transform: none;
-        }
-    }
-
-    @keyframes pulse-dot {
-        0%,
-        100% {
-            box-shadow: 0 0 0 0 rgb(79 107 255 / 0.6);
-        }
-        50% {
-            box-shadow: 0 0 0 6px rgb(79 107 255 / 0);
         }
     }
 }
@@ -118,6 +107,32 @@
         background: var(--color-accent);
         color: var(--color-bg);
     }
+}
+
+/* Same face as the 3D word clouds (self-hosted file used by troika-three-text). */
+@font-face {
+    font-family: 'Bebas Neue Local';
+    src: url('/fonts/BebasNeue-Regular.woff') format('woff');
+    font-display: block;
+}
+
+/* Loader bar creeps forward with CSS alone, so it moves even before hydration. */
+@keyframes loader-pre {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(0.3);
+    }
+}
+
+/* Intro: lock scrolling and hold hero text animations until the loader lifts. */
+html.is-loading {
+    overflow: hidden;
+}
+
+.intro-gate .animate-rise {
+    animation-play-state: paused;
 }
 
 /* Lenis recommended styles */

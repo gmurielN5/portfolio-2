@@ -1,7 +1,10 @@
 'use client';
 
-import { Loader } from '@react-three/drei';
 import dynamic from 'next/dynamic';
+
+import { useIntro } from '@/lib/intro';
+
+import { IntroLoader } from './IntroLoader';
 
 // WebGL + WASM physics are client-only; keep them out of the server bundle.
 const Scene = dynamic(() => import('./Scene'), { ssr: false });
@@ -15,12 +18,16 @@ const HEADLINE: [string, number][] = [
 ];
 
 export function Hero() {
+    const { done } = useIntro();
+
     return (
-        <section id="top" className="relative h-svh min-h-[34rem] w-full overflow-hidden">
+        <section
+            id="top"
+            className={`relative h-svh min-h-[34rem] w-full overflow-hidden ${done ? '' : 'intro-gate'}`}>
+            <IntroLoader />
             <div className="absolute inset-0">
                 <Scene />
             </div>
-            <Loader />
 
             {/* Keeps copy legible over the word clouds and blends into the next section. */}
             <div

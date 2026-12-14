@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { useEffect, type ReactNode } from 'react';
 
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { intro } from '@/lib/intro';
 
 /**
  * Lenis smooth scrolling driven by GSAP's ticker so ScrollTrigger stays in sync.
@@ -20,7 +21,17 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
+        // Hold scrolling while an intro loader is on screen.
+        const syncIntro = () => {
+            const { active, done } = intro.get();
+            if (active && !done) lenis.stop();
+            else lenis.start();
+        };
+        syncIntro();
+        const unsubscribe = intro.subscribe(syncIntro);
+
         return () => {
+            unsubscribe();
             gsap.ticker.remove(tick);
             lenis.destroy();
         };

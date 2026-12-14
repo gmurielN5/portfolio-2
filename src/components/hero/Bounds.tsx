@@ -1,8 +1,10 @@
 'use client';
 
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { BallCollider, CuboidCollider, RigidBody, type RapierRigidBody } from '@react-three/rapier';
 import { useRef, useState } from 'react';
+
+import { useRestViewport } from './restViewport';
 
 const DEPTH = 10;
 const THICKNESS = 0.5;
@@ -13,7 +15,7 @@ const PARKED = { x: 0, y: 1000, z: 0 };
 
 /** Invisible box matching the viewport, plus a kinematic ball that follows the pointer. */
 export function Bounds() {
-    const viewport = useThree((s) => s.viewport);
+    const viewport = useRestViewport();
     const pointer = useRef<RapierRigidBody>(null);
     const [hasHover] = useState(() => window.matchMedia('(hover: hover)').matches);
     const halfH = viewport.height / 2;

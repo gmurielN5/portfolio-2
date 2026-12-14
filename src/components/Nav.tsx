@@ -10,8 +10,7 @@ export function Nav() {
             <nav
                 aria-label="Main"
                 className="mx-auto flex h-14 max-w-[100rem] items-center justify-between gutter">
-                <a href="#top" className="flex items-center gap-2.5 font-display font-semibold">
-                    <span aria-hidden className="size-2 animate-pulse-dot rounded-full bg-accent" />
+                <a href="#top" className="flex items-center font-display font-semibold">
                     Muriel Ganne
                 </a>
                 <ul className="flex items-center gap-5 sm:gap-8">
