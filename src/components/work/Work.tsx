@@ -47,13 +47,13 @@ export function Work() {
         <section ref={root} id="work" aria-labelledby="work-title" className="scroll-mt-14">
             <header className="mx-auto max-w-[100rem] gutter pb-10 lg:pb-4">
                 <SectionLabel index="02" data-reveal>
-                    Selected work
+                    Work
                 </SectionLabel>
                 <h2
                     id="work-title"
                     data-reveal
                     className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em]">
-                    Things I&rsquo;ve built
+                    Selected projects
                 </h2>
             </header>
 

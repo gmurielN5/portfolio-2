@@ -31,8 +31,8 @@ export function Contact() {
                     <p
                         data-reveal
                         className="mt-6 max-w-md text-lead leading-relaxed text-muted lg:mt-8">
-                        Have a project, a role or just an idea you&rsquo;d like to explore? Send a
-                        message and I&rsquo;ll get back to you.
+                        Open to new projects, roles and collaborations. Have an idea worth
+                        exploring? Start the conversation here.
                     </p>
                 </div>
 

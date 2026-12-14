@@ -40,19 +40,18 @@ export function About() {
                         id="about-title"
                         data-reveal
                         className="font-display text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance">
-                        I build interfaces for software that runs live,{' '}
+                        Interfaces for software that runs live,{' '}
                         <span className="text-muted">
-                            where every millisecond, every state change and every pixel of motion is
-                            felt by the person using it.
+                            where every millisecond, every state change and every frame of motion is
+                            felt.
                         </span>
                     </h2>
 
                     <p
                         data-reveal
                         className="mt-8 max-w-2xl text-lead leading-relaxed text-muted sm:mt-10">
-                        My path into code came through design, so I sit comfortably between the
-                        Figma file and the render loop: shaping components, systems and animation
-                        that feel as good as they look.
+                        From design into code: at home between the Figma file and the render loop,
+                        shaping components, systems and motion that feel as good as they look.
                     </p>
 
                     <dl className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-card sm:mt-20 sm:grid-cols-3">
