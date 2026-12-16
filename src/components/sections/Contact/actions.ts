@@ -2,13 +2,16 @@
 
 import { z } from 'zod';
 
-import { sendContactEmail } from '@/lib/mailer';
+import { contact } from '@/data/content/content';
+import { sendContactEmail } from '@/lib/mailer/mailer';
+
+const { validation } = contact.messages;
 
 const contactSchema = z.object({
-    name: z.string().trim().min(1, 'Please enter your name.').max(100),
-    email: z.email('Please enter a valid email.'),
-    subject: z.string().trim().min(1, 'Please add a subject.').max(200),
-    message: z.string().trim().min(1, 'Please write a message.').max(5000)
+    name: z.string().trim().min(1, validation.name).max(100),
+    email: z.email(validation.email),
+    subject: z.string().trim().min(1, validation.subject).max(200),
+    message: z.string().trim().min(1, validation.message).max(5000)
 });
 
 export type ContactField = keyof z.infer<typeof contactSchema>;
@@ -25,7 +28,7 @@ export type ContactState =
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
     if (formData.get('company')) {
-        return { status: 'success', message: 'Thanks for your message' };
+        return { status: 'success', message: contact.messages.success };
     }
 
     const raw = Object.fromEntries(
@@ -39,7 +42,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     if (!parsed.success) {
         return {
             status: 'error',
-            message: 'Please fill out all fields.',
+            message: contact.messages.invalid,
             fieldErrors: z.flattenError(parsed.error).fieldErrors,
             values: raw
         };
@@ -47,11 +50,11 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
 
     try {
         await sendContactEmail(parsed.data);
-        return { status: 'success', message: 'Thanks for your message' };
+        return { status: 'success', message: contact.messages.success };
     } catch {
         return {
             status: 'error',
-            message: 'An error occurred. Please try again.',
+            message: contact.messages.failed,
             values: raw
         };
     }

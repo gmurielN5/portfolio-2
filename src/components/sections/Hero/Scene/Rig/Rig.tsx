@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import { MathUtils } from 'three';
 
-import { intro } from '@/components/sections/Hero/intro';
+import { intro } from '@/hooks/useIntro/useIntro';
 
 import { REST_Z } from '@/components/sections/Hero/Scene/restViewport';
 

@@ -2,7 +2,7 @@
 
 import type { RefObject } from 'react';
 
-import { gsap, ScrollTrigger, SplitText, useGSAP } from '@/lib/gsap';
+import { gsap, ScrollTrigger, SplitText, useGSAP } from '@/lib/gsap/gsap';
 
 /**
  * One-shot entrance motion (never scrubbed to the scrollbar):

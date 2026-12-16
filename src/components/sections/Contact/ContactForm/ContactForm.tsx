@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
 import type { ContactField, ContactState } from '@/components/sections/Contact/actions';
-import { RollText } from '@/components/ui/RollText';
+import { contact } from '@/data/content/content';
 
 interface ContactFormProps {
     action: (formData: FormData) => void;
@@ -11,16 +11,15 @@ interface ContactFormProps {
 
 const fields: {
     name: ContactField;
-    label: string;
     type?: string;
     autoComplete?: string;
     multiline?: boolean;
     half?: boolean;
 }[] = [
-    { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', half: true },
-    { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', half: true },
-    { name: 'subject', label: 'Subject', type: 'text' },
-    { name: 'message', label: 'Message', multiline: true }
+    { name: 'name', type: 'text', autoComplete: 'name', half: true },
+    { name: 'email', type: 'email', autoComplete: 'email', half: true },
+    { name: 'subject', type: 'text' },
+    { name: 'message', multiline: true }
 ];
 
 const inputClass =
@@ -37,7 +36,7 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
             action={action}
             className="relative grid gap-4 sm:grid-cols-2"
             noValidate>
-            {fields.map(({ name, label, type, autoComplete, multiline, half }) => {
+            {fields.map(({ name, type, autoComplete, multiline, half }) => {
                 const error = errors?.[name]?.[0];
                 const common = {
                     id: name,
@@ -57,7 +56,7 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                         key={name}
                         className={clsx('flex flex-col gap-1.5', !half && 'sm:col-span-2')}>
                         <label htmlFor={name} className="text-sm font-medium">
-                            {label}
+                            {contact.form.fields[name]}
                         </label>
                         {multiline ? <textarea {...common} /> : <input type={type} {...common} />}
                         {error && (
@@ -85,13 +84,13 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                         {state.message}
                     </p>
                 ) : (
-                    <p className="text-sm text-muted">All fields are required.</p>
+                    <p className="text-sm text-muted">{contact.form.required}</p>
                 )}
                 <button
                     type="submit"
                     disabled={pending}
-                    className="group inline-flex h-12 press items-center justify-center rounded-full bg-accent px-7 font-medium text-white shadow-accent hover:bg-fg hover:text-bg disabled:opacity-60">
-                    <RollText>{pending ? 'Sending…' : 'Send message'}</RollText>
+                    className="inline-flex h-12 press items-center justify-center rounded-full bg-accent px-7 font-medium text-white shadow-accent hover:bg-fg hover:text-bg disabled:opacity-60">
+                    {pending ? contact.form.sending : contact.form.submit}
                 </button>
             </div>
         </form>

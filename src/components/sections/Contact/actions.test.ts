@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { sendContactEmail } from '@/lib/mailer';
+import { sendContactEmail } from '@/lib/mailer/mailer';
 
 import { sendContact } from './actions';
 
-vi.mock('@/lib/mailer', () => ({ sendContactEmail: vi.fn() }));
+vi.mock('@/lib/mailer/mailer', () => ({ sendContactEmail: vi.fn() }));
 
 const idle = { status: 'idle' } as const;
 

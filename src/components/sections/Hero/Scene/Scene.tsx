@@ -6,13 +6,13 @@ import { Physics } from '@react-three/rapier';
 import { Suspense, useEffect, useRef } from 'react';
 import type { Group } from 'three';
 
-import { intro } from '@/components/sections/Hero/intro';
+import { intro } from '@/hooks/useIntro/useIntro';
 
-import { Bounds } from './Bounds';
+import { Bounds } from './Bounds/Bounds';
 import { FOV, REST_Z } from './restViewport';
-import { Rig } from './Rig';
-import { WordSpheres } from './WordSpheres';
-import { WORDS } from '@/components/sections/Hero/words';
+import { Rig } from './Rig/Rig';
+import { WordSpheres } from './WordSpheres/WordSpheres';
+import { hero } from '@/data/content/content';
 
 // Single-accent palette: cobalt, a lighter cobalt and cool white.
 const COLORS = ['#4F6BFF', '#4F6BFF', '#8FA0FF', '#E8ECF5'];
@@ -63,7 +63,7 @@ export function Scene() {
                 {/* Zero gravity: words drift and bounce inside the viewport box. */}
                 <Physics gravity={[0, 0, 0]}>
                     <Bounds />
-                    <WordSpheres colors={COLORS} words={WORDS} count={9} />
+                    <WordSpheres colors={COLORS} words={hero.words} count={9} />
                 </Physics>
                 <Ready />
             </Suspense>

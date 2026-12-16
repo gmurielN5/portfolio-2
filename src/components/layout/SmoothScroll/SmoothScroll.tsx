@@ -3,8 +3,8 @@
 import Lenis from 'lenis';
 import { useEffect, type ReactNode } from 'react';
 
-import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { intro } from '@/components/sections/Hero/intro';
+import { gsap, ScrollTrigger } from '@/lib/gsap/gsap';
+import { intro } from '@/hooks/useIntro/useIntro';
 
 /**
  * Lenis smooth scrolling driven by GSAP's ticker so ScrollTrigger stays in sync.

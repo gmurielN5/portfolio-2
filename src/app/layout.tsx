@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 
-import { CursorProvider } from '@/components/cursor/CursorProvider';
-import { CustomCursor } from '@/components/cursor/CustomCursor';
-import { Nav } from '@/components/layout/Nav';
-import { SmoothScroll } from '@/components/layout/SmoothScroll';
+import { CursorProvider } from '@/context/CursorContext/CursorContext';
+import { CustomCursor } from '@/components/layout/CustomCursor/CustomCursor';
+import { Nav } from '@/components/layout/Nav/Nav';
+import { site } from '@/data/content/content';
+import { SmoothScroll } from '@/components/layout/SmoothScroll/SmoothScroll';
 
 import './globals.css';
 
@@ -24,9 +25,8 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-    title: 'Muriel Ganne — Front-end developer',
-    description:
-        'Front-end developer building real-time, interactive interfaces with React, TypeScript and WebGL.'
+    title: site.title,
+    description: site.description
 };
 
 export const viewport: Viewport = {

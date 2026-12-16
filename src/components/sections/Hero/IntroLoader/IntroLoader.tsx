@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { gsap } from '@/lib/gsap';
-import { intro } from '@/components/sections/Hero/intro';
+import { gsap } from '@/lib/gsap/gsap';
+import { intro } from '@/hooks/useIntro/useIntro';
 
-import { WORDS } from '@/components/sections/Hero/words';
+import { hero, site } from '@/data/content/content';
 
 const MIN_DURATION = 1.8; // seconds: long enough to read, short enough not to annoy
 const MAX_WAIT = 10_000; // ms: reveal anyway if WebGL never reports ready
 const WORD_INTERVAL = 380; // ms between tech words
-const FINAL_WORD = 'ALIVE.';
 
 /**
  * Intro shown until the 3D scene is ready: tech words cycle in the same face as the
@@ -71,8 +70,8 @@ export function IntroLoader() {
         };
         let index = 0;
         const cycle = window.setInterval(() => {
-            index = (index + 1) % WORDS.length;
-            show(WORDS[index]!);
+            index = (index + 1) % hero.words.length;
+            show(hero.words[index]!);
         }, WORD_INTERVAL);
 
         let finished = false;
@@ -84,7 +83,7 @@ export function IntroLoader() {
                 .to(progress, { value: 100, duration: 0.5, ease: 'power2.inOut', onUpdate: render })
                 .add(() => {
                     window.clearInterval(cycle);
-                    show(FINAL_WORD, true);
+                    show(hero.loader.finalWord, true);
                 })
                 // Hold "ALIVE." for a beat, then lift the curtain while the camera flies in.
                 .add(() => {
@@ -128,11 +127,11 @@ export function IntroLoader() {
         <div
             ref={root}
             role="status"
-            aria-label="Loading"
+            aria-label={hero.loader.label}
             className="fixed inset-0 z-[60] flex flex-col bg-bg gutter pb-8 sm:pb-10">
             {/* Mirrors the nav bar exactly, so the name stays put when the page is revealed. */}
             <p className="flex h-14 shrink-0 items-center font-display font-semibold">
-                Muriel Ganne
+                {site.name}
             </p>
 
             <div ref={content} className="flex flex-1 items-center justify-center overflow-hidden">
@@ -140,7 +139,7 @@ export function IntroLoader() {
                     ref={word}
                     aria-hidden
                     className="block font-['Bebas_Neue_Local'] text-[clamp(4.5rem,17vw,14rem)] leading-[0.9] tracking-wide">
-                    {WORDS[0]}
+                    {hero.words[0]}
                 </span>
             </div>
 

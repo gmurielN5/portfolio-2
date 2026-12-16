@@ -2,21 +2,22 @@
 
 import dynamic from 'next/dynamic';
 
-import { RollText } from '@/components/ui/RollText';
-import { useIntro } from './intro';
+import { hero, site } from '@/data/content/content';
 
-import { IntroLoader } from './IntroLoader';
+import { useIntro } from '@/hooks/useIntro/useIntro';
+
+import { IntroLoader } from './IntroLoader/IntroLoader';
 
 // WebGL + WASM physics are client-only; keep them out of the server bundle.
-const Scene = dynamic(() => import('./Scene').then((m) => m.Scene), { ssr: false });
+const Scene = dynamic(() => import('./Scene/Scene').then((m) => m.Scene), { ssr: false });
 
-// [word, line] — each word rises in on load with a small stagger.
-const HEADLINE: [string, number][] = [
-    ['Interfaces', 0],
-    ['that', 0],
-    ['feel', 1],
-    ['alive.', 1]
-];
+// Running index across lines, so each headline word rises in with a small stagger.
+const headline = hero.headline.lines.map((words, line) =>
+    words.map((word, i) => ({
+        word,
+        order: hero.headline.lines.slice(0, line).flat().length + i
+    }))
+);
 
 export function Hero() {
     const { done } = useIntro();
@@ -41,24 +42,25 @@ export function Hero() {
             />
 
             <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[100rem] flex-col justify-end gutter pt-20 pb-[max(2.5rem,7svh)]">
-                <p className="mb-5 animate-rise label sm:mb-7">Front-end developer</p>
+                <p className="mb-5 animate-rise label sm:mb-7">{site.role}</p>
 
-                <h1 className="font-display text-hero leading-[0.95] font-semibold tracking-[-0.035em]">
-                    {[0, 1].map((line) => (
+                {/* Words are spaced with padding, so give screen readers the real sentence. */}
+                <h1
+                    aria-label={hero.headline.lines.flat().join(' ')}
+                    className="font-display text-hero leading-[0.95] font-semibold tracking-[-0.035em]">
+                    {headline.map((words, line) => (
                         <span key={line} className="block">
-                            {HEADLINE.map(([word, l], i) =>
-                                l === line ? (
+                            {words.map(({ word, order }) => (
+                                <span
+                                    key={word}
+                                    className="inline-block overflow-hidden pr-[0.25em] pb-[0.08em] align-bottom">
                                     <span
-                                        key={word}
-                                        className="inline-block overflow-hidden pr-[0.25em] pb-[0.08em] align-bottom">
-                                        <span
-                                            className={`inline-block animate-rise ${word === 'alive.' ? 'text-accent' : ''}`}
-                                            style={{ animationDelay: `${0.15 + i * 0.09}s` }}>
-                                            {word}
-                                        </span>
+                                        className={`inline-block animate-rise ${word === hero.headline.accent ? 'text-accent' : ''}`}
+                                        style={{ animationDelay: `${0.15 + order * 0.09}s` }}>
+                                        {word}
                                     </span>
-                                ) : null
-                            )}
+                                </span>
+                            ))}
                         </span>
                     ))}
                 </h1>
@@ -67,21 +69,20 @@ export function Hero() {
                     <p
                         className="max-w-xl animate-rise text-lead leading-relaxed text-muted"
                         style={{ animationDelay: '0.55s' }}>
-                        Real-time, interactive interfaces built with React, TypeScript and WebGL,
-                        with a fine-arts eye for detail.
+                        {hero.intro}
                     </p>
                     <div
                         className="pointer-events-auto flex animate-rise flex-wrap gap-3"
                         style={{ animationDelay: '0.7s' }}>
                         <a
-                            href="#work"
-                            className="group inline-flex h-12 press items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent hover:bg-fg hover:text-bg">
-                            <RollText>View work</RollText>
+                            href={hero.actions.primary.href}
+                            className="inline-flex h-12 press items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent hover:bg-fg hover:text-bg">
+                            {hero.actions.primary.label}
                         </a>
                         <a
-                            href="#contact"
-                            className="group inline-flex h-12 press items-center rounded-full border border-line bg-bg/40 px-6 font-medium backdrop-blur hover:border-fg">
-                            <RollText>Get in touch</RollText>
+                            href={hero.actions.secondary.href}
+                            className="inline-flex h-12 press items-center rounded-full border border-line bg-bg/40 px-6 font-medium backdrop-blur hover:border-fg">
+                            {hero.actions.secondary.label}
                         </a>
                     </div>
                 </div>

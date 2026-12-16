@@ -3,10 +3,12 @@
 import { useActionState, useRef } from 'react';
 
 import { sendContact, type ContactState } from './actions';
-import { SectionLabel } from '@/components/ui/SectionLabel';
-import { useReveal } from '@/hooks/useReveal';
+import { Card } from '@/components/ui/Card/Card';
+import { SectionLabel } from '@/components/ui/SectionLabel/SectionLabel';
+import { contact, site } from '@/data/content/content';
+import { useReveal } from '@/hooks/useReveal/useReveal';
 
-import { ContactForm } from './ContactForm';
+import { ContactForm } from './ContactForm/ContactForm';
 
 const initialState: ContactState = { status: 'idle' };
 
@@ -18,7 +20,7 @@ export function Contact() {
     return (
         <footer ref={root} id="contact" className="scroll-mt-14 pt-20 sm:pt-24 lg:pt-8">
             <div className="mx-auto max-w-[100rem] gutter">
-                <SectionLabel data-reveal>Contact</SectionLabel>
+                <SectionLabel data-reveal>{contact.label}</SectionLabel>
             </div>
             <div className="mx-auto mt-8 grid max-w-[100rem] gap-10 gutter lg:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
                 {/* On large screens the heading sits beside the form so it all fits one screen. */}
@@ -26,19 +28,17 @@ export function Contact() {
                     <h2
                         data-split
                         className="font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em] text-balance lg:text-[clamp(2.75rem,4.6vw,5rem)]">
-                        Let&rsquo;s build something <span className="text-accent">together.</span>
+                        {contact.heading.lead}{' '}
+                        <span className="text-accent">{contact.heading.accent}</span>
                     </h2>
                     <p
                         data-reveal
                         className="mt-6 max-w-md text-lead leading-relaxed text-muted lg:mt-8">
-                        Open to new projects, roles and collaborations. Have an idea worth
-                        exploring? Start the conversation here.
+                        {contact.intro}
                     </p>
                 </div>
 
-                <div
-                    data-reveal
-                    className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-6 lg:col-span-7">
+                <Card data-reveal className="p-5 sm:p-6 lg:col-span-7">
                     {state.status === 'success' ? (
                         <p
                             role="status"
@@ -48,14 +48,16 @@ export function Contact() {
                     ) : (
                         <ContactForm action={formAction} pending={pending} state={state} />
                     )}
-                </div>
+                </Card>
             </div>
 
             <div className="mx-auto mt-14 flex max-w-[100rem] flex-col gap-3 border-t border-line gutter py-5 text-sm text-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
-                <p>© {new Date().getFullYear()} Muriel Ganne</p>
+                <p>
+                    © {new Date().getFullYear()} {site.name}
+                </p>
                 <a
                     href="#top"
-                    aria-label="Back to top"
+                    aria-label={site.backToTop}
                     className="inline-flex size-11 items-center justify-center rounded-full border border-line text-lg transition-colors hover:border-fg hover:text-fg">
                     ↑
                 </a>

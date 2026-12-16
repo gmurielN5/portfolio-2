@@ -3,9 +3,10 @@
 import clsx from 'clsx';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-import { gsap } from '@/lib/gsap';
+import { work } from '@/data/content/content';
+import { gsap } from '@/lib/gsap/gsap';
 
-import { useCursor } from '@/components/cursor/CursorProvider';
+import { useCursor } from '@/context/CursorContext/CursorContext';
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 
@@ -118,7 +119,7 @@ function LinkCursor() {
                 textLength="900"
                 fontSize="70"
                 className="fill-accent font-['Bebas_Neue_Local'] tracking-wide">
-                <textPath href="#cursor-circle">View Project · View Project ·</textPath>
+                <textPath href="#cursor-circle">{work.card.cursor}</textPath>
             </text>
         </svg>
     );

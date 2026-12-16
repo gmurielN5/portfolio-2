@@ -11,7 +11,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Spherical, Vector3, type Group } from 'three';
 
-import { intro } from '@/components/sections/Hero/intro';
+import { intro } from '@/hooks/useIntro/useIntro';
 
 import { useRestViewport } from '@/components/sections/Hero/Scene/restViewport';
 

@@ -2,12 +2,13 @@
 
 import { useRef } from 'react';
 
-import { SectionLabel } from '@/components/ui/SectionLabel';
-import { useReveal } from '@/hooks/useReveal';
-import { GALLERY_QUERY, gsap, useGSAP } from '@/lib/gsap';
-import { projects } from '@/data/projects';
+import { SectionLabel } from '@/components/ui/SectionLabel/SectionLabel';
+import { useReveal } from '@/hooks/useReveal/useReveal';
+import { GALLERY_QUERY, gsap, useGSAP } from '@/lib/gsap/gsap';
+import { projects } from '@/data/projects/projects';
+import { work } from '@/data/content/content';
 
-import { ProjectPanel } from './ProjectPanel';
+import { ProjectCard } from './ProjectCard/ProjectCard';
 
 export function Work() {
     const root = useRef<HTMLElement>(null);
@@ -98,12 +99,12 @@ export function Work() {
     return (
         <section ref={root} id="work" aria-labelledby="work-title" className="scroll-mt-14">
             <header className="mx-auto max-w-[100rem] gutter pb-10 lg:pb-4">
-                <SectionLabel data-reveal>Work</SectionLabel>
+                <SectionLabel data-reveal>{work.label}</SectionLabel>
                 <h2
                     id="work-title"
                     data-split
                     className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em]">
-                    Selected projects
+                    {work.heading}
                 </h2>
             </header>
 
@@ -114,7 +115,7 @@ export function Work() {
                             key={project.title}
                             data-panel
                             className="flex w-full justify-center gutter gallery:h-full gallery:w-screen gallery:pt-20 gallery:pb-14">
-                            <ProjectPanel project={project} />
+                            <ProjectCard project={project} />
                         </div>
                     ))}
                 </div>

@@ -3,21 +3,24 @@
 import Image from 'next/image';
 import { FiArrowUpRight } from 'react-icons/fi';
 
-import { useCursorHover } from '@/components/cursor/CursorProvider';
-import { RollText } from '@/components/ui/RollText';
-import { StackIcon, stackLabel } from '@/components/ui/StackIcon';
-import type { Project } from '@/data/projects';
+import { useCursorHover } from '@/context/CursorContext/CursorContext';
+import { StackIcon, stackLabel } from '@/components/ui/StackIcon/StackIcon';
+import type { Project } from '@/data/projects/projects';
+import { work } from '@/data/content/content';
+import { Card } from '@/components/ui/Card/Card';
 
-interface ProjectPanelProps {
+interface ProjectCardProps {
     project: Project;
 }
 
-export function ProjectPanel({ project }: ProjectPanelProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
     const { title, services, description, stack, image, link, repo } = project;
     const linkHover = useCursorHover('link');
 
     return (
-        <article className="grid w-full max-w-3xl gap-6 rounded-3xl border border-line bg-surface p-4 shadow-card sm:p-6 gallery:h-full gallery:max-w-none gallery:grid-cols-[minmax(19rem,1fr)_2.4fr] gallery:gap-8 gallery:p-8">
+        <Card
+            as="article"
+            className="grid w-full max-w-3xl gap-6 p-4 sm:p-6 gallery:h-full gallery:max-w-none gallery:grid-cols-[minmax(19rem,1fr)_2.4fr] gallery:gap-8 gallery:p-8">
             <div className="flex flex-col gap-6 p-2 sm:p-0 gallery:min-h-0 gallery:justify-between">
                 <div data-card-item>
                     <h3 className="font-display text-h3 leading-none font-semibold tracking-[-0.03em]">
@@ -39,7 +42,7 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
                 </p>
 
                 <div data-card-item className="flex flex-col gap-6">
-                    <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+                    <ul className="flex flex-wrap gap-2" aria-label={work.card.stack}>
                         {stack.map((id) => (
                             <li
                                 key={id}
@@ -56,7 +59,7 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group inline-flex h-11 press items-center gap-1.5 rounded-full bg-fg px-5 text-sm font-medium text-bg hover:bg-accent hover:text-white hover:shadow-accent">
-                            <RollText>View project</RollText>
+                            {work.card.viewProject}
                             <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </a>
                         {repo && (
@@ -64,9 +67,9 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
                                 href={repo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group inline-flex h-11 press items-center gap-2 rounded-full border border-line px-5 text-sm font-medium hover:border-fg">
+                                className="inline-flex h-11 press items-center gap-2 rounded-full border border-line px-5 text-sm font-medium hover:border-fg">
                                 <StackIcon id="github" size={16} />
-                                <RollText>Source</RollText>
+                                {work.card.source}
                             </a>
                         )}
                     </div>
@@ -77,7 +80,7 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${title}`}
+                aria-label={`${work.card.visit} ${title}`}
                 tabIndex={-1}
                 className="group relative order-first block aspect-video overflow-hidden rounded-2xl bg-surface-2 gallery:order-none gallery:aspect-auto"
                 {...linkHover}>
@@ -92,6 +95,6 @@ export function ProjectPanel({ project }: ProjectPanelProps) {
                     />
                 </div>
             </a>
-        </article>
+        </Card>
     );
 }

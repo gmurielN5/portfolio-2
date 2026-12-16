@@ -1,4 +1,4 @@
-import type { StackId } from '@/components/ui/StackIcon';
+import type { StackId } from '@/components/ui/StackIcon/StackIcon';
 
 export interface Project {
     title: string;
