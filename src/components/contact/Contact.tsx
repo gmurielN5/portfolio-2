@@ -16,16 +16,16 @@ export function Contact() {
     useReveal(root);
 
     return (
-        <footer ref={root} id="contact" className="scroll-mt-14 pt-20 sm:pt-24 lg:pt-20">
-            <div className="mx-auto grid max-w-[100rem] gap-10 gutter lg:grid-cols-12 lg:items-center lg:gap-8">
+        <footer ref={root} id="contact" className="scroll-mt-14 pt-20 sm:pt-24 lg:pt-8">
+            <div className="mx-auto max-w-[100rem] gutter">
+                <SectionLabel data-reveal>Contact</SectionLabel>
+            </div>
+            <div className="mx-auto mt-8 grid max-w-[100rem] gap-10 gutter lg:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
                 {/* On large screens the heading sits beside the form so it all fits one screen. */}
                 <div className="lg:col-span-5">
-                    <SectionLabel index="03" data-reveal>
-                        Contact
-                    </SectionLabel>
                     <h2
                         data-split
-                        className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em] text-balance lg:text-[clamp(2.75rem,4.6vw,5rem)]">
+                        className="font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em] text-balance lg:text-[clamp(2.75rem,4.6vw,5rem)]">
                         Let&rsquo;s build something <span className="text-accent">together.</span>
                     </h2>
                     <p

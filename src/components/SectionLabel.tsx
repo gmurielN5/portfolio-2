@@ -1,16 +1,10 @@
 import clsx from 'clsx';
 import type { ComponentProps } from 'react';
 
-interface SectionLabelProps extends ComponentProps<'p'> {
-    index: string;
-}
-
-/** "(01) About"-style eyebrow shared by every section. */
-export function SectionLabel({ index, className, children, ...rest }: SectionLabelProps) {
+/** Editorial section opener: a full-width hairline with the section name beneath it. */
+export function SectionLabel({ className, children, ...rest }: ComponentProps<'p'>) {
     return (
-        <p className={clsx('flex items-center gap-3 label', className)} {...rest}>
-            <span className="text-accent">({index})</span>
-            <span aria-hidden className="h-px w-8 bg-line" />
+        <p className={clsx('border-t border-line pt-4 label text-fg', className)} {...rest}>
             {children}
         </p>
     );

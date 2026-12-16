@@ -98,9 +98,7 @@ export function Work() {
     return (
         <section ref={root} id="work" aria-labelledby="work-title" className="scroll-mt-14">
             <header className="mx-auto max-w-[100rem] gutter pb-10 lg:pb-4">
-                <SectionLabel index="02" data-reveal>
-                    Work
-                </SectionLabel>
+                <SectionLabel data-reveal>Work</SectionLabel>
                 <h2
                     id="work-title"
                     data-split
@@ -111,12 +109,12 @@ export function Work() {
 
             <div ref={track} className="relative gallery:h-svh gallery:overflow-hidden">
                 <div className="flex flex-col gap-6 gallery:h-full gallery:w-max gallery:flex-row gallery:gap-0">
-                    {projects.map((project, i) => (
+                    {projects.map((project) => (
                         <div
                             key={project.title}
                             data-panel
                             className="flex w-full justify-center gutter gallery:h-full gallery:w-screen gallery:pt-20 gallery:pb-14">
-                            <ProjectPanel project={project} index={i} total={projects.length} />
+                            <ProjectPanel project={project} />
                         </div>
                     ))}
                 </div>

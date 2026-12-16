@@ -30,12 +30,10 @@ export function About() {
             id="about"
             aria-labelledby="about-title"
             className="mx-auto max-w-[100rem] scroll-mt-14 gutter py-24 sm:py-32 lg:py-40">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-                <SectionLabel index="01" className="lg:col-span-3" data-reveal>
-                    About
-                </SectionLabel>
+            <SectionLabel data-reveal>About</SectionLabel>
 
-                <div className="lg:col-span-9">
+            <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-9 lg:col-start-4">
                     <h2
                         id="about-title"
                         data-split

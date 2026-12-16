@@ -10,13 +10,9 @@ import type { Project } from '@/lib/projects';
 
 interface ProjectPanelProps {
     project: Project;
-    index: number;
-    total: number;
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
-
-export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
+export function ProjectPanel({ project }: ProjectPanelProps) {
     const { title, services, description, stack, image, link, repo } = project;
     const linkHover = useCursorHover('link');
 
@@ -24,10 +20,7 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
         <article className="grid w-full max-w-3xl gap-6 rounded-3xl border border-line bg-surface p-4 shadow-card sm:p-6 gallery:h-full gallery:max-w-none gallery:grid-cols-[minmax(19rem,1fr)_2.4fr] gallery:gap-8 gallery:p-8">
             <div className="flex flex-col gap-6 p-2 sm:p-0 gallery:min-h-0 gallery:justify-between">
                 <div data-card-item>
-                    <p className="label">
-                        <span className="text-fg">{pad(index + 1)}</span> / {pad(total)}
-                    </p>
-                    <h3 className="mt-4 font-display text-h3 leading-none font-semibold tracking-[-0.03em]">
+                    <h3 className="font-display text-h3 leading-none font-semibold tracking-[-0.03em]">
                         {title}
                     </h3>
                     <ul className="mt-5 flex flex-wrap gap-2">
