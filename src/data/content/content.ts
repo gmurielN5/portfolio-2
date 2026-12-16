@@ -7,7 +7,7 @@ export const site = {
     role: 'Front-end developer',
     title: 'Muriel Ganne — Front-end developer',
     description:
-        'Front-end developer building real-time, interactive interfaces with React, TypeScript and WebGL.',
+        'Front-end developer building React and TypeScript interfaces for real-time control, monitoring and data.',
     nav: {
         label: 'Main',
         links: [
@@ -29,7 +29,7 @@ export const hero = {
         ],
         accent: 'alive.'
     },
-    intro: 'Real-time, interactive interfaces built with React, TypeScript and WebGL, with a fine-arts eye for detail.',
+    intro: 'Complex, real-time systems turned into interfaces that feel effortless. Designed with care, built in React and TypeScript.',
     actions: {
         primary: { href: '#work', label: 'View work' },
         secondary: { href: '#contact', label: 'Get in touch' }
@@ -51,22 +51,26 @@ export interface AboutFact {
 export const about = {
     /** Heading is split in two: the lead in full colour, the rest muted. */
     heading: {
-        lead: 'Interfaces for software that runs live,',
-        rest: 'where every millisecond, every state change and every frame of motion is felt.'
+        lead: 'Interfaces for real-time software,',
+        rest: 'where every millisecond, every state change and every frame of motion counts.'
     },
-    intro: 'From design into code: at home between the Figma file and the render loop, shaping components, systems and motion that feel as good as they look.',
+    intro: 'Front-end development across the whole lifecycle, from first concept to long-term maintenance, with a design background that keeps UX at the centre.',
     facts: [
         {
             title: 'Focus',
-            body: 'Real-time dashboards, control surfaces and monitoring tools, plus interactive 3D and motion for the web.'
+            body: 'Complex web apps that configure, control and monitor equipment in real time, plus interactive 3D and motion for the web.'
         },
         {
             title: 'Toolkit',
-            body: 'React, TypeScript, Next.js, Node.js, Three.js / React Three Fiber, GSAP, Tailwind CSS.'
+            body: 'React, TypeScript, Redux, TanStack Query, WebSocket, Next.js, Node.js, Three.js, GSAP.'
+        },
+        {
+            title: 'Practice',
+            body: 'Testing with Jest and Storybook, linting and CI/CD, and stack modernisation for apps running in production.'
         },
         {
             title: 'Background',
-            body: 'Trained in fine arts and fashion marketing, then years of brand and digital design before moving into code.'
+            body: 'From art school to digital marketing, from running e-commerce sites to building them, and from there into front-end engineering.'
         }
     ] satisfies AboutFact[]
 };
@@ -104,7 +108,7 @@ export const contact = {
     },
     /** Messages returned by the server action. */
     messages: {
-        success: 'Thanks for your message',
+        success: 'Thanks, message received.',
         invalid: 'Please fill out all fields.',
         failed: 'An error occurred. Please try again.',
         validation: {

@@ -15,7 +15,7 @@ export interface Project {
 export const projects: Project[] = [
     {
         title: 'Hub',
-        services: ['Front-End', 'Back-End'],
+        services: ['Front end', 'Back end'],
         description:
             'Real-time video, audio and chat platform for live client sessions, built on WebRTC and Socket.IO with a React dashboard.',
         stack: ['webrtc', 'socketio', 'react', 'aws', 'tailwind'],
@@ -23,8 +23,8 @@ export const projects: Project[] = [
         link: 'https://www.mgan.xyz/dashboard'
     },
     {
-        title: 'Ecommerce',
-        services: ['Front-End'],
+        title: 'Storefront',
+        services: ['Front end'],
         description:
             'Online storefront with Stripe checkout, Firebase authentication and installable PWA support, written in React, Redux and TypeScript.',
         stack: ['typescript', 'react', 'redux', 'firebase', 'stripe', 'styledcomponents', 'pwa'],
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     },
     {
         title: 'Voice',
-        services: ['Front-End', 'Back-End'],
+        services: ['Front end', 'Back end'],
         description:
             'Full-stack MERN publishing app: a RESTful Node and Express API with user authentication, and a React front end built on hooks and context.',
         stack: ['nodejs', 'express', 'mongodb', 'react', 'bootstrap'],
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     },
     {
         title: 'Chat App',
-        services: ['Front-End', 'Back-End'],
+        services: ['Front end', 'Back end'],
         description:
             'Messaging app that delivers messages instantly over Socket.IO, backed by Redis and containerised with Docker.',
         stack: ['nodejs', 'socketio', 'redis', 'docker', 'react'],
@@ -61,8 +61,8 @@ export const projects: Project[] = [
         link: 'https://expo.dev/@mganne/newsApp'
     },
     {
-        title: 'Connect 4 Game',
-        services: ['Interactive 3D'],
+        title: 'Connect Four',
+        services: ['3D'],
         description:
             'A playful take on Connect Four, rendered as a fully interactive 3D scene in Three.js.',
         stack: ['javascript', 'threejs'],

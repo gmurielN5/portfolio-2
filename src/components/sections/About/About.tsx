@@ -35,7 +35,7 @@ export function About() {
                         {about.intro}
                     </p>
 
-                    <dl className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-3">
+                    <dl className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2">
                         {about.facts.map(({ title, body }) => (
                             <Card key={title} data-reveal className="p-6 sm:p-7">
                                 <dt className="font-mono text-xs tracking-[0.08em] text-accent uppercase">
