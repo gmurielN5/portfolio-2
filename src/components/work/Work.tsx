@@ -21,7 +21,7 @@ export function Work() {
             const mm = gsap.matchMedia();
             mm.add(`${GALLERY_QUERY} and (prefers-reduced-motion: no-preference)`, () => {
                 const panels = gsap.utils.toArray<HTMLElement>('[data-panel]');
-                gsap.to(panels, {
+                const horizontal = gsap.to(panels, {
                     xPercent: -100 * (panels.length - 1),
                     ease: 'none',
                     scrollTrigger: {
@@ -38,6 +38,58 @@ export function Work() {
                         onUpdate: (self) => gsap.set(progress.current, { scaleX: self.progress })
                     }
                 });
+
+                panels.forEach((panel, i) => {
+                    // Inner parallax: the image drifts slower than its card as it crosses the screen.
+                    gsap.fromTo(
+                        panel.querySelector('[data-parallax]'),
+                        { xPercent: 6 },
+                        {
+                            xPercent: -6,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: panel,
+                                containerAnimation: horizontal,
+                                start: 'left right',
+                                end: 'right left',
+                                scrub: true
+                            }
+                        }
+                    );
+
+                    // Title, text and links rise in once as each card arrives (first is already in view).
+                    if (i === 0) return;
+                    gsap.from(panel.querySelectorAll('[data-card-item]'), {
+                        y: 40,
+                        opacity: 0,
+                        duration: 0.9,
+                        ease: 'expo.out',
+                        stagger: 0.08,
+                        scrollTrigger: {
+                            trigger: panel,
+                            containerAnimation: horizontal,
+                            start: 'left 65%',
+                            once: true
+                        }
+                    });
+                });
+            });
+
+            // Vertical stack (phones, small screens): each card's content rises in once as it scrolls into view.
+            mm.add(`not all and ${GALLERY_QUERY}`, () => {
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (reduced) return;
+                gsap.utils.toArray<HTMLElement>('[data-panel]').forEach((panel) => {
+                    const items = panel.querySelectorAll('[data-card-item]');
+                    gsap.from(items, {
+                        y: 32,
+                        opacity: 0,
+                        duration: 0.9,
+                        ease: 'expo.out',
+                        stagger: 0.08,
+                        scrollTrigger: { trigger: items[0], start: 'top 88%', once: true }
+                    });
+                });
             });
         },
         { scope: root }
@@ -51,7 +103,7 @@ export function Work() {
                 </SectionLabel>
                 <h2
                     id="work-title"
-                    data-reveal
+                    data-split
                     className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em]">
                     Selected projects
                 </h2>

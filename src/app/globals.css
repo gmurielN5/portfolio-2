@@ -73,6 +73,16 @@
     padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
+/* Buttons: colour transitions plus a quick press-in on tap or click. */
+@utility press {
+    transition-property: color, background-color, border-color, box-shadow, scale;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-out-expo);
+    &:active {
+        scale: 0.96;
+    }
+}
+
 @layer base {
     html {
         color-scheme: dark;

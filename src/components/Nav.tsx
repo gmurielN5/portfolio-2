@@ -1,3 +1,5 @@
+import { RollText } from '@/components/RollText';
+
 const LINKS = [
     { href: '#about', label: 'About' },
     { href: '#work', label: 'Work' },
@@ -18,8 +20,8 @@ export function Nav() {
                         <li key={href} className={href === '#contact' ? '' : 'hidden sm:block'}>
                             <a
                                 href={href}
-                                className="label transition-colors hover:text-fg focus-visible:text-fg">
-                                {label}
+                                className="group label transition-colors hover:text-fg focus-visible:text-fg">
+                                <RollText>{label}</RollText>
                             </a>
                         </li>
                     ))}

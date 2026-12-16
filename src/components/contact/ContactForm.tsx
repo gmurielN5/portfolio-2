@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import type { ContactField, ContactState } from '@/app/actions';
+import { RollText } from '@/components/RollText';
 
 interface ContactFormProps {
     action: (formData: FormData) => void;
@@ -89,8 +90,8 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                 <button
                     type="submit"
                     disabled={pending}
-                    className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-7 font-medium text-white shadow-accent transition-colors hover:bg-fg hover:text-bg disabled:opacity-60">
-                    {pending ? 'Sending…' : 'Send message'}
+                    className="group inline-flex h-12 press items-center justify-center rounded-full bg-accent px-7 font-medium text-white shadow-accent hover:bg-fg hover:text-bg disabled:opacity-60">
+                    <RollText>{pending ? 'Sending…' : 'Send message'}</RollText>
                 </button>
             </div>
         </form>

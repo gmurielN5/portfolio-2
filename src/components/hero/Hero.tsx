@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 
+import { RollText } from '@/components/RollText';
 import { useIntro } from '@/lib/intro';
 
 import { IntroLoader } from './IntroLoader';
@@ -74,13 +75,13 @@ export function Hero() {
                         style={{ animationDelay: '0.7s' }}>
                         <a
                             href="#work"
-                            className="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent transition-colors hover:bg-fg hover:text-bg">
-                            View work
+                            className="group inline-flex h-12 press items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent hover:bg-fg hover:text-bg">
+                            <RollText>View work</RollText>
                         </a>
                         <a
                             href="#contact"
-                            className="inline-flex h-12 items-center rounded-full border border-line bg-bg/40 px-6 font-medium backdrop-blur transition-colors hover:border-fg">
-                            Get in touch
+                            className="group inline-flex h-12 press items-center rounded-full border border-line bg-bg/40 px-6 font-medium backdrop-blur hover:border-fg">
+                            <RollText>Get in touch</RollText>
                         </a>
                     </div>
                 </div>

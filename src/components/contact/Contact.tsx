@@ -24,7 +24,7 @@ export function Contact() {
                         Contact
                     </SectionLabel>
                     <h2
-                        data-reveal
+                        data-split
                         className="mt-6 font-display text-h2 leading-[0.95] font-semibold tracking-[-0.035em] text-balance lg:text-[clamp(2.75rem,4.6vw,5rem)]">
                         Let&rsquo;s build something <span className="text-accent">together.</span>
                     </h2>

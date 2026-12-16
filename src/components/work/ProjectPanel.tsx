@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { FiArrowUpRight } from 'react-icons/fi';
 
 import { useCursorHover } from '@/components/cursor/CursorProvider';
+import { RollText } from '@/components/RollText';
 import { StackIcon, stackLabel } from '@/components/StackIcon';
 import type { Project } from '@/lib/projects';
 
@@ -22,7 +23,7 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
     return (
         <article className="grid w-full max-w-3xl gap-6 rounded-3xl border border-line bg-surface p-4 shadow-card sm:p-6 gallery:h-full gallery:max-w-none gallery:grid-cols-[minmax(19rem,1fr)_2.4fr] gallery:gap-8 gallery:p-8">
             <div className="flex flex-col gap-6 p-2 sm:p-0 gallery:min-h-0 gallery:justify-between">
-                <div>
+                <div data-card-item>
                     <p className="label">
                         <span className="text-fg">{pad(index + 1)}</span> / {pad(total)}
                     </p>
@@ -40,9 +41,11 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
                     </ul>
                 </div>
 
-                <p className="max-w-prose leading-relaxed text-muted">{description}</p>
+                <p data-card-item className="max-w-prose leading-relaxed text-muted">
+                    {description}
+                </p>
 
-                <div className="flex flex-col gap-6">
+                <div data-card-item className="flex flex-col gap-6">
                     <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
                         {stack.map((id) => (
                             <li
@@ -59,8 +62,8 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
                             href={link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex h-11 items-center gap-1.5 rounded-full bg-fg px-5 text-sm font-medium text-bg transition-colors hover:bg-accent hover:text-white hover:shadow-accent">
-                            View project
+                            className="group inline-flex h-11 press items-center gap-1.5 rounded-full bg-fg px-5 text-sm font-medium text-bg hover:bg-accent hover:text-white hover:shadow-accent">
+                            <RollText>View project</RollText>
                             <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </a>
                         {repo && (
@@ -68,9 +71,9 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
                                 href={repo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-fg">
+                                className="group inline-flex h-11 press items-center gap-2 rounded-full border border-line px-5 text-sm font-medium hover:border-fg">
                                 <StackIcon id="github" size={16} />
-                                Source
+                                <RollText>Source</RollText>
                             </a>
                         )}
                     </div>
@@ -85,13 +88,16 @@ export function ProjectPanel({ project, index, total }: ProjectPanelProps) {
                 tabIndex={-1}
                 className="group relative order-first block aspect-video overflow-hidden rounded-2xl bg-surface-2 gallery:order-none gallery:aspect-auto"
                 {...linkHover}>
-                <Image
-                    src={image}
-                    alt={`${title} screenshot`}
-                    fill
-                    sizes="(min-width: 1024px) 65vw, (min-width: 832px) 768px, 92vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
-                />
+                {/* Wider than its frame so the gallery can slide it for an inner parallax. */}
+                <div data-parallax className="absolute -inset-x-[8%] inset-y-0">
+                    <Image
+                        src={image}
+                        alt={`${title} screenshot`}
+                        fill
+                        sizes="(min-width: 1024px) 75vw, (min-width: 832px) 830px, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                    />
+                </div>
             </a>
         </article>
     );

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { RollText } from '@/components/RollText';
 export default function NotFound() {
     return (
         <main className="flex h-svh w-full flex-col items-start justify-center gap-6 gutter">
@@ -9,8 +10,8 @@ export default function NotFound() {
             </h1>
             <Link
                 href="/"
-                className="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent transition-colors hover:bg-fg hover:text-bg">
-                Back home
+                className="group inline-flex h-12 press items-center rounded-full bg-accent px-6 font-medium text-white shadow-accent hover:bg-fg hover:text-bg">
+                <RollText>Back home</RollText>
             </Link>
         </main>
     );

@@ -38,7 +38,7 @@ export function About() {
                 <div className="lg:col-span-9">
                     <h2
                         id="about-title"
-                        data-reveal
+                        data-split
                         className="font-display text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.12] font-medium tracking-[-0.025em] text-balance">
                         Interfaces for software that runs live,{' '}
                         <span className="text-muted">
