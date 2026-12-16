@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { RollText } from '@/components/RollText';
+import { RollText } from '@/components/ui/RollText';
 export default function NotFound() {
     return (
         <main className="flex h-svh w-full flex-col items-start justify-center gap-6 gutter">

@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 import { CursorProvider } from '@/components/cursor/CursorProvider';
 import { CustomCursor } from '@/components/cursor/CustomCursor';
-import { Nav } from '@/components/Nav';
-import { SmoothScroll } from '@/components/SmoothScroll';
+import { Nav } from '@/components/layout/Nav';
+import { SmoothScroll } from '@/components/layout/SmoothScroll';
 
 import './globals.css';
 

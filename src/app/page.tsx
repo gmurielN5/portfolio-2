@@ -1,7 +1,7 @@
-import { About } from '@/components/About';
-import { Contact } from '@/components/contact/Contact';
-import { Hero } from '@/components/hero/Hero';
-import { Work } from '@/components/work/Work';
+import { About } from '@/components/sections/About';
+import { Contact } from '@/components/sections/Contact';
+import { Hero } from '@/components/sections/Hero';
+import { Work } from '@/components/sections/Work';
 
 export default function Home() {
     return (

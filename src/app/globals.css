@@ -41,7 +41,7 @@
 
 /*
  * Horizontal project gallery: wide AND tall enough to show a full panel.
- * Keep in sync with GALLERY_QUERY in src/lib/gsap.ts.
+ * Keep in sync with GALLERY_QUERY in src/lib/gsap/gsap.ts.
  */
 @custom-variant gallery (@media (min-width: 64rem) and (min-height: 37.5rem));
 
