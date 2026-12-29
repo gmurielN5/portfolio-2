@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { about, contact, hero } from './content';
+import { about, contact, hero, site } from './content';
+
+describe('site', () => {
+    it('has nav links that also work away from the home page', () => {
+        const hrefs = [site.nav.home, ...site.nav.links.map((l) => l.href)];
+        for (const href of hrefs) expect(href).toMatch(/^\/#/);
+    });
+});
 
 describe('hero', () => {
     it('uses an accent word that appears in the headline', () => {

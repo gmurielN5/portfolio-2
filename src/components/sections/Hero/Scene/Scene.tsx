@@ -2,7 +2,7 @@
 
 import { Canvas } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 
 import { hero } from '@/data/content/content';
 import { intro } from '@/hooks/useIntro/useIntro';
@@ -26,6 +26,9 @@ function Ready() {
 }
 
 export function Scene() {
+    // Reduced motion: same composition, held still.
+    const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
     return (
         <Canvas
             dpr={[1, 2]}
@@ -34,13 +37,13 @@ export function Scene() {
             <color attach="background" args={[BG]} />
             {/* Depth fog: far words fade into the navy and emerge as the camera flies in. */}
             <fog attach="fog" args={[BG, REST_Z + 3, REST_Z + 20]} />
-            <Rig />
+            <Rig still={still} />
             <Suspense fallback={null}>
-                <DriftingStars />
+                <DriftingStars still={still} />
                 {/* Zero gravity: words drift and bounce inside the viewport box. */}
-                <Physics gravity={[0, 0, 0]}>
+                <Physics gravity={[0, 0, 0]} paused={still}>
                     <Bounds />
-                    <WordSpheres colors={COLORS} words={hero.words} count={9} />
+                    <WordSpheres colors={COLORS} words={hero.words} count={9} still={still} />
                 </Physics>
                 <Ready />
             </Suspense>

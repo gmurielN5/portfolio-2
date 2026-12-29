@@ -87,9 +87,11 @@ interface WordSpheresProps {
     count: number;
     colors: string[];
     words: string[];
+    /** Show the clouds at full size straight away, without the pop-in. */
+    still: boolean;
 }
 
-export function WordSpheres({ count, colors, words }: WordSpheresProps) {
+export function WordSpheres({ count, colors, words, still }: WordSpheresProps) {
     // Random layout is generated once per mount (lazy state initialiser keeps render pure).
     const { width, height } = useRestViewport();
     const gl = useThree((s) => s.gl);
@@ -119,7 +121,7 @@ export function WordSpheres({ count, colors, words }: WordSpheresProps) {
                     ? 0
                     : (clock.elapsedTime - start.current - ASSEMBLE_DELAY - i * ASSEMBLE_STAGGER) /
                       ASSEMBLE_DURATION;
-            const k = t <= 0 ? 0 : t >= 1 ? 1 : easeOutBack(t);
+            const k = still || t >= 1 ? 1 : t <= 0 ? 0 : easeOutBack(t);
             cloud.scale.setScalar(Math.max(k, 0.0001));
         });
 

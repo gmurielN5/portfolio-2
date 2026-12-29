@@ -6,10 +6,10 @@ import { useRef } from 'react';
 import type { Group } from 'three';
 
 /** Slowly turning starfield, so the background never feels frozen. */
-export function DriftingStars() {
+export function DriftingStars({ still }: { still: boolean }) {
     const ref = useRef<Group>(null);
     useFrame((_, delta) => {
-        if (ref.current) ref.current.rotation.y += delta * 0.01;
+        if (ref.current && !still) ref.current.rotation.y += delta * 0.01;
     });
     return (
         <group ref={ref}>
@@ -20,7 +20,7 @@ export function DriftingStars() {
                 count={4000}
                 saturation={0}
                 fade
-                speed={0.6}
+                speed={still ? 0 : 0.6}
             />
         </group>
     );

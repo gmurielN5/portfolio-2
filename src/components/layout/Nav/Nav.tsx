@@ -6,12 +6,12 @@ export function Nav() {
             <nav
                 aria-label={site.nav.label}
                 className="mx-auto flex h-14 max-w-[100rem] items-center justify-between gutter">
-                <a href="#top" className="flex items-center font-display font-semibold">
+                <a href={site.nav.home} className="flex items-center font-display font-semibold">
                     {site.name}
                 </a>
                 <ul className="flex items-center gap-5 sm:gap-8">
                     {site.nav.links.map(({ href, label }) => (
-                        <li key={href} className={href === '#contact' ? '' : 'hidden sm:block'}>
+                        <li key={href} className={href === '/#contact' ? '' : 'hidden sm:block'}>
                             <a
                                 href={href}
                                 className="label transition-colors hover:text-fg focus-visible:text-fg">

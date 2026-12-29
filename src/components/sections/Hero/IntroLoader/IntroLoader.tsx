@@ -16,6 +16,7 @@ const WORD_INTERVAL = 380; // ms between tech words
  * 3D clouds while a gallery-style progress line fills. Ends on "ALIVE." and lifts
  * like a curtain while the camera flies into the starfield.
  * Scrolling stays locked meanwhile so visitors can't skip past the hero.
+ * Without JavaScript, CSS hides it instead (see `.intro-loader` in globals.css).
  */
 export function IntroLoader() {
     const root = useRef<HTMLDivElement>(null);
@@ -30,7 +31,14 @@ export function IntroLoader() {
         const html = document.documentElement;
         const el = root.current!;
 
-        // Always start the experience from the top.
+        // Scripts arrived so late that the CSS fallback already revealed the page: leave it be.
+        if (getComputedStyle(el).visibility === 'hidden') {
+            intro.set({ active: false, done: true });
+            return;
+        }
+        el.style.animation = 'none'; // JavaScript is in charge now
+
+        // Start from the top; links to a section jump there just before the curtain lifts.
         history.scrollRestoration = 'manual';
         window.scrollTo(0, 0);
         html.classList.add('is-loading');
@@ -89,6 +97,9 @@ export function IntroLoader() {
                 .add(() => {
                     html.classList.remove('is-loading');
                     intro.set({ done: true });
+                    // Only now is the layout final: the pinned gallery adds height above Contact.
+                    const id = window.location.hash.slice(1);
+                    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
                 }, '+=0.6')
                 .to(
                     el,
@@ -128,7 +139,10 @@ export function IntroLoader() {
             ref={root}
             role="status"
             aria-label={hero.loader.label}
-            className="fixed inset-0 z-[60] flex flex-col bg-bg gutter pb-8 sm:pb-10">
+            className="intro-loader fixed inset-0 z-[60] flex flex-col bg-bg gutter pb-8 sm:pb-10">
+            <noscript>
+                <style>{`.intro-loader { display: none } .intro-gate .animate-rise { animation-delay: 0s !important }`}</style>
+            </noscript>
             {/* Mirrors the nav bar exactly, so the name stays put when the page is revealed. */}
             <p className="flex h-14 shrink-0 items-center font-display font-semibold">
                 {site.name}

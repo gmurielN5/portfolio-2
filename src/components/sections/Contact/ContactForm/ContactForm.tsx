@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useEffect, useRef } from 'react';
 
 import type { ContactField, ContactState } from '@/components/sections/Contact/actions';
 import { contact } from '@/data/content/content';
@@ -29,8 +30,21 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
     const errors = state.status === 'error' ? state.fieldErrors : undefined;
     const values = state.status === 'error' ? state.values : undefined;
 
+    // A rejected submit remounts the form (see `key`), which drops focus. Put it back on the
+    // first invalid field, or on the button when sending failed and a retry is all it takes.
+    const form = useRef<HTMLFormElement>(null);
+    useEffect(() => {
+        if (state.status !== 'error') return;
+        form.current
+            ?.querySelector<HTMLElement>(
+                state.fieldErrors ? '[aria-invalid="true"]' : 'button[type="submit"]'
+            )
+            ?.focus();
+    }, [state]);
+
     return (
         <form
+            ref={form}
             key={JSON.stringify(values)}
             action={action}
             className="relative grid gap-4 sm:grid-cols-2"
@@ -79,7 +93,7 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
             />
 
             <div className="flex flex-col-reverse gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                {state.status === 'error' && !errors ? (
+                {state.status === 'error' ? (
                     <p role="alert" className="text-sm text-red-400">
                         {state.message}
                     </p>

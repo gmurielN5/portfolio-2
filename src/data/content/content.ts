@@ -10,10 +10,12 @@ export const site = {
         'Front-end developer building React and TypeScript interfaces for real-time control, monitoring and data.',
     nav: {
         label: 'Main',
+        // Root-relative, so they also work from the 404 page.
+        home: '/#top',
         links: [
-            { href: '#about', label: 'About' },
-            { href: '#work', label: 'Work' },
-            { href: '#contact', label: 'Contact' }
+            { href: '/#about', label: 'About' },
+            { href: '/#work', label: 'Work' },
+            { href: '/#contact', label: 'Contact' }
         ]
     },
     backToTop: 'Back to top'
@@ -109,7 +111,7 @@ export const contact = {
     /** Messages returned by the server action. */
     messages: {
         success: 'Thanks, message received.',
-        invalid: 'Please fill out all fields.',
+        invalid: 'Please check the highlighted fields.',
         failed: 'An error occurred. Please try again.',
         validation: {
             name: 'Please enter your name.',
