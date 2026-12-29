@@ -13,6 +13,7 @@ import { Spherical, Vector3, type Group } from 'three';
 
 import { intro } from '@/hooks/useIntro/useIntro';
 
+import { CLOUD_RADIUS, halfBox, returnToBox } from '@/components/sections/Hero/Scene/box';
 import { useRestViewport } from '@/components/sections/Hero/Scene/restViewport';
 
 const FONT_URL = '/fonts/BebasNeue-Regular.woff';
@@ -125,8 +126,15 @@ export function WordSpheres({ count, colors, words, still }: WordSpheresProps) {
             cloud.scale.setScalar(Math.max(k, 0.0001));
         });
 
-        bodies.current.forEach((body) => {
+        const half = halfBox({ width, height });
+        bodies.current.forEach((body, i) => {
             if (!body) return;
+            const back = returnToBox(body.translation(), half);
+            if (back) {
+                body.setTranslation(back, true);
+                // Paused physics (reduced motion) doesn't move the meshes, so do it here.
+                clouds.current[i]?.parent?.position.set(back.x, back.y, back.z);
+            }
             const v = body.linvel();
             const speed = Math.hypot(v.x, v.y, v.z);
             if (speed > MAX_SPEED) {
@@ -172,7 +180,7 @@ export function WordSpheres({ count, colors, words, still }: WordSpheresProps) {
             linearVelocity={[sphere.velocity.x, sphere.velocity.y, sphere.velocity.z]}>
             {/* Perfectly bouncy against the walls so the drift never dies out. */}
             <BallCollider
-                args={[1]}
+                args={[CLOUD_RADIUS]}
                 restitution={1}
                 restitutionCombineRule={CoefficientCombineRule.Max}
                 friction={0}

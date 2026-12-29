@@ -5,7 +5,9 @@ import { useActionState, useRef } from 'react';
 import { sendContact, type ContactState } from './actions';
 import { Card } from '@/components/ui/Card/Card';
 import { SectionLabel } from '@/components/ui/SectionLabel/SectionLabel';
+import { StackIcon } from '@/components/ui/StackIcon/StackIcon';
 import { contact, site } from '@/data/content/content';
+import { GITHUB_PROFILE } from '@/data/projects/projects';
 import { useReveal } from '@/hooks/useReveal/useReveal';
 
 import { ContactForm } from './ContactForm/ContactForm';
@@ -56,12 +58,22 @@ export function Contact({ year }: { year: number }) {
                 <p>
                     © {year} {site.name}
                 </p>
-                <a
-                    href="#top"
-                    aria-label={site.backToTop}
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-line text-lg transition-colors hover:border-fg hover:text-fg">
-                    ↑
-                </a>
+                <div className="flex gap-3">
+                    <a
+                        href={GITHUB_PROFILE}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={site.github}
+                        className="inline-flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:border-fg hover:text-fg">
+                        <StackIcon id="github" size={18} />
+                    </a>
+                    <a
+                        href="#top"
+                        aria-label={site.backToTop}
+                        className="inline-flex size-11 items-center justify-center rounded-full border border-line text-lg transition-colors hover:border-fg hover:text-fg">
+                        ↑
+                    </a>
+                </div>
             </div>
         </footer>
     );

@@ -18,6 +18,7 @@ export const site = {
             { href: '/#contact', label: 'Contact' }
         ]
     },
+    github: 'GitHub profile',
     backToTop: 'Back to top'
 };
 

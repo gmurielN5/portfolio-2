@@ -30,14 +30,21 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
                         type: 'lines',
                         mask: 'lines',
                         autoSplit: true,
-                        onSplit: (self) =>
-                            gsap.from(self.lines, {
-                                yPercent: 110,
+                        onSplit: (self) => {
+                            // Tight line heights are shorter than p, g and j: extend each mask
+                            // below its line, without moving the layout, so tails aren't cut off.
+                            gsap.set(self.masks, {
+                                paddingBottom: '0.2em',
+                                marginBottom: '-0.2em'
+                            });
+                            return gsap.from(self.lines, {
+                                yPercent: 135, // past the extended mask
                                 duration: 1.1,
                                 ease: 'expo.out',
                                 stagger: 0.09,
                                 scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-                            })
+                            });
+                        }
                     });
                 });
             });
