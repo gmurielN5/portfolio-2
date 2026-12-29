@@ -15,7 +15,7 @@ function form(fields: Record<string, string>) {
 }
 
 const valid = {
-    name: 'Ada Lovelace',
+    name: 'Ada Jones',
     email: 'ada@example.com',
     subject: 'Hello',
     message: 'A project idea.'

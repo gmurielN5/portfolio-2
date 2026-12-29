@@ -30,7 +30,6 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
     const values = state.status === 'error' ? state.values : undefined;
 
     return (
-        // Re-key on each failed submit so defaultValue picks up the values the server echoed back.
         <form
             key={JSON.stringify(values)}
             action={action}
