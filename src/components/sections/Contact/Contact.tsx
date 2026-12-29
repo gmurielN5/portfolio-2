@@ -12,7 +12,8 @@ import { ContactForm } from './ContactForm/ContactForm';
 
 const initialState: ContactState = { status: 'idle' };
 
-export function Contact() {
+/** `year` comes from the server so the prerendered HTML and the browser always agree. */
+export function Contact({ year }: { year: number }) {
     const root = useRef<HTMLElement>(null);
     const [state, formAction, pending] = useActionState(sendContact, initialState);
     useReveal(root);
@@ -53,7 +54,7 @@ export function Contact() {
 
             <div className="mx-auto mt-14 flex max-w-[100rem] flex-col gap-3 border-t border-line gutter py-5 text-sm text-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
                 <p>
-                    © {new Date().getFullYear()} {site.name}
+                    © {year} {site.name}
                 </p>
                 <a
                     href="#top"

@@ -20,7 +20,7 @@ export function Work() {
         () => {
             // Pinned horizontal gallery on large screens; a plain vertical stack elsewhere.
             const mm = gsap.matchMedia();
-            mm.add(`${GALLERY_QUERY} and (prefers-reduced-motion: no-preference)`, () => {
+            mm.add(GALLERY_QUERY, () => {
                 const panels = gsap.utils.toArray<HTMLElement>('[data-panel]');
                 const horizontal = gsap.to(panels, {
                     xPercent: -100 * (panels.length - 1),
@@ -76,7 +76,7 @@ export function Work() {
                 });
             });
 
-            // Vertical stack (phones, small screens): each card's content rises in once as it scrolls into view.
+            // Vertical stack (phones, small screens, reduced motion): each card's content rises in once as it scrolls into view.
             mm.add(`not all and ${GALLERY_QUERY}`, () => {
                 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 if (reduced) return;

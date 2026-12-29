@@ -40,10 +40,11 @@
 }
 
 /*
- * Horizontal project gallery: wide AND tall enough to show a full panel.
+ * Horizontal project gallery: wide AND tall enough to show a full panel, and motion allowed
+ * (without the scroll animation, off-screen panels would be unreachable).
  * Keep in sync with GALLERY_QUERY in src/lib/gsap/gsap.ts.
  */
-@custom-variant gallery (@media (min-width: 64rem) and (min-height: 37.5rem));
+@custom-variant gallery (@media (min-width: 64rem) and (min-height: 37.5rem) and (prefers-reduced-motion: no-preference));
 
 /* Fluid type scale. */
 @utility text-hero {

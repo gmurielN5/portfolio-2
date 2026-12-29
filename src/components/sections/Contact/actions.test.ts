@@ -50,19 +50,26 @@ describe('sendContact', () => {
         expect(sendContactEmail).not.toHaveBeenCalled();
     });
 
-    it('silently accepts bots that fill the honeypot without sending', async () => {
-        const result = await sendContact(idle, form({ ...valid, company: 'Spam Inc' }));
+    it('accepts bots that fill the honeypot without sending, and logs it', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        const result = await sendContact(idle, form({ ...valid, hp_check: 'Spam Inc' }));
 
         expect(result.status).toBe('success');
         expect(sendContactEmail).not.toHaveBeenCalled();
+        expect(warn).toHaveBeenCalledOnce();
+        warn.mockRestore();
     });
 
-    it('reports a generic error when the email fails to send', async () => {
-        vi.mocked(sendContactEmail).mockRejectedValueOnce(new Error('SMTP down'));
+    it('logs the cause but reports a generic error when the email fails to send', async () => {
+        const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const cause = new Error('SMTP down');
+        vi.mocked(sendContactEmail).mockRejectedValueOnce(cause);
 
         const result = await sendContact(idle, form(valid));
 
         expect(result).toMatchObject({ status: 'error', values: valid });
         if (result.status === 'error') expect(result.message).not.toContain('SMTP');
+        expect(log).toHaveBeenCalledWith(expect.any(String), cause);
+        log.mockRestore();
     });
 });

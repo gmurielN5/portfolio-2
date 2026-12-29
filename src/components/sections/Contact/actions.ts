@@ -27,7 +27,8 @@ export type ContactState =
       };
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
-    if (formData.get('company')) {
+    if (formData.get('hp_check')) {
+        console.warn('Contact form: honeypot filled, message not sent');
         return { status: 'success', message: contact.messages.success };
     }
 
@@ -51,7 +52,8 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     try {
         await sendContactEmail(parsed.data);
         return { status: 'success', message: contact.messages.success };
-    } catch {
+    } catch (error) {
+        console.error('Contact form: failed to send email', error);
         return {
             status: 'error',
             message: contact.messages.failed,

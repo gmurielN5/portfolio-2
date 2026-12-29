@@ -7,6 +7,7 @@ import { hero, site } from '@/data/content/content';
 import { useIntro } from '@/hooks/useIntro/useIntro';
 
 import { IntroLoader } from './IntroLoader/IntroLoader';
+import { SceneBoundary } from './SceneBoundary/SceneBoundary';
 
 // WebGL + WASM physics are client-only; keep them out of the server bundle.
 const Scene = dynamic(() => import('./Scene/Scene').then((m) => m.Scene), { ssr: false });
@@ -28,7 +29,9 @@ export function Hero() {
             className={`relative h-svh min-h-[34rem] w-full overflow-hidden ${done ? '' : 'intro-gate'}`}>
             <IntroLoader />
             <div className="absolute inset-0">
-                <Scene />
+                <SceneBoundary>
+                    <Scene />
+                </SceneBoundary>
             </div>
 
             {/* Keeps copy legible over the word clouds and blends into the next section. */}

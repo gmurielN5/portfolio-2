@@ -11,7 +11,7 @@ export default function Home() {
                 <About />
                 <Work />
             </main>
-            <Contact />
+            <Contact year={new Date().getFullYear()} />
         </>
     );
 }

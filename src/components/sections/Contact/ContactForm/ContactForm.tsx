@@ -67,10 +67,11 @@ export function ContactForm({ action, pending, state }: ContactFormProps) {
                 );
             })}
 
-            {/* Honeypot field, hidden from people and assistive tech. */}
+            {/* Honeypot, hidden from people and assistive tech. The name must not look like a
+                real field, or browser autofill may fill it. Keep in sync with actions.ts. */}
             <input
                 type="text"
-                name="company"
+                name="hp_check"
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden
